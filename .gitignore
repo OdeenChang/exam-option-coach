@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+scripts/raw_12_passages.json
+scripts/parsed_12.json
