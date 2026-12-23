@@ -8,6 +8,9 @@ import {
   CheckCircle2,
   Headphones,
   FileSpreadsheet,
+  Target,
+  Trash2,
+  X,
 } from 'lucide-react';
 import passagesData from './data/passages.json';
 import StandardDrill from './components/StandardDrill';
@@ -16,19 +19,38 @@ import CalibrationTest from './components/CalibrationTest';
 import CheatSheet from './components/CheatSheet';
 import ByokAnalyzer from './components/ByokAnalyzer';
 import { DISTRACTOR_TELLS } from './constants/tells';
+import {
+  loadProgress,
+  saveProgress,
+  loadMistakes,
+  loadTellStats,
+  clearWeaknessData,
+} from './utils/storage';
+
+const TELL_KEYS = [
+  'scope_overreach',
+  'symmetry_decoy',
+  'tone_premise_clash',
+  'focus_shift',
+  'over_extrapolation_trap',
+];
 
 export default function App() {
   const [tab, setTab] = useState('standard'); // standard | blind | calibration | cheatsheet | byok
   const [activePassageId, setActivePassageId] = useState(null);
   const [examFilter, setExamFilter] = useState('ALL');
   const [sectionFilter, setSectionFilter] = useState('ALL');
-  const [progress, setProgress] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('eoc_progress') || '{}');
-    } catch {
-      return {};
-    }
-  });
+  const [progress, setProgress] = useState(() => loadProgress());
+  const [mistakesMap, setMistakesMap] = useState(() => loadMistakes());
+  const [tellStats, setTellStats] = useState(() => loadTellStats());
+  const [showOnboarding, setShowOnboarding] = useState(
+    () => localStorage.getItem('eoc_hide_onboarding') !== '1'
+  );
+
+  const refreshWeakness = () => {
+    setMistakesMap(loadMistakes());
+    setTellStats(loadTellStats());
+  };
 
   const activePassage = useMemo(
     () => passagesData.find((p) => p.id === activePassageId) || null,
@@ -48,10 +70,21 @@ export default function App() {
   const handleComplete = (passageId, stats) => {
     const next = { ...progress, [passageId]: stats };
     setProgress(next);
-    localStorage.setItem('eoc_progress', JSON.stringify(next));
+    saveProgress(next);
   };
 
-  const completedCount = Object.keys(progress).length;
+  const dismissOnboarding = () => {
+    setShowOnboarding(false);
+    localStorage.setItem('eoc_hide_onboarding', '1');
+  };
+
+  const completedList = Object.values(progress);
+  const completedCount = completedList.length;
+  const totalQDone = completedList.reduce((acc, s) => acc + (s.total || 0), 0);
+  const totalBlindHits = completedList.reduce((acc, s) => acc + (s.blindHits || 0), 0);
+  const totalFinalHits = completedList.reduce((acc, s) => acc + (s.finalHits || 0), 0);
+  const mistakeCount = Object.keys(mistakesMap).length;
+  const totalTellTraps = TELL_KEYS.reduce((acc, k) => acc + (tellStats[k] || 0), 0);
 
   return (
     <div className="app-shell">
@@ -75,7 +108,7 @@ export default function App() {
             className={`nav-btn ${tab === 'blind' ? 'active' : ''}`}
             onClick={() => { setTab('blind'); setActivePassageId(null); }}
           >
-            <Zap size={15} /> 极限盲解冲刺
+            <Zap size={15} /> 极限盲解冲刺{mistakeCount > 0 ? ` (${mistakeCount}错题)` : ''}
           </button>
           <button
             className={`nav-btn highlight ${tab === 'calibration' ? 'active' : ''}`}
@@ -103,19 +136,99 @@ export default function App() {
           passage={activePassage}
           onBack={() => setActivePassageId(null)}
           onComplete={handleComplete}
+          onWeaknessChange={refreshWeakness}
         />
       )}
 
       {tab === 'standard' && !activePassage && (
         <div>
+          {showOnboarding && (
+            <div className="card onboarding-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                <div>
+                  <strong style={{ fontSize: 15, color: '#115e59' }}>👋 第一次来？推荐 3 步快速上手路线：</strong>
+                  <div className="grid-3" style={{ marginTop: 10, gap: 10 }}>
+                    <button className="onboarding-step" onClick={() => setTab('calibration')}>
+                      <strong>Step 1 · 15 分钟盲测</strong>
+                      <span>先测老办法 vs 选项解码的真实差距（支持四级/六级）</span>
+                    </button>
+                    <div className="onboarding-step" style={{ cursor: 'default' }}>
+                      <strong>Step 2 · 刷 3 篇三段式</strong>
+                      <span>把 5 类干扰项标签和跨题救回练成肌肉记忆</span>
+                    </div>
+                    <button className="onboarding-step" onClick={() => setTab('blind')}>
+                      <strong>Step 3 · 盲解冲刺 + 速查卡</strong>
+                      <span>30 秒练没听清/时间不够时的兜底胜率</span>
+                    </button>
+                  </div>
+                </div>
+                <button className="btn btn-sm" onClick={dismissOnboarding} title="收起引导">
+                  <X size={14} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {(totalQDone > 0 || totalTellTraps > 0) && (
+            <div className="card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                <strong style={{ fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Target size={16} color="#0f766e" /> 我的排坑画像（5 类薄弱标签雷达）
+                </strong>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  {totalQDone > 0 && (
+                    <span className="pill pill-teal">
+                      累计盲解 {Math.round((totalBlindHits / totalQDone) * 100)}% → 核验 {Math.round((totalFinalHits / totalQDone) * 100)}%
+                    </span>
+                  )}
+                  {mistakeCount > 0 && (
+                    <button className="btn btn-sm btn-primary" onClick={() => setTab('blind')}>
+                      去极限盲解回炉 {mistakeCount} 道错题 →
+                    </button>
+                  )}
+                  {totalTellTraps > 0 && (
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => {
+                        clearWeaknessData();
+                        refreshWeakness();
+                      }}
+                    >
+                      <Trash2 size={13} /> 清空错因记录
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="tell-radar-grid">
+                {TELL_KEYS.map((k) => {
+                  const t = DISTRACTOR_TELLS[k];
+                  const count = tellStats[k] || 0;
+                  return (
+                    <div key={k} className="tell-radar-item" style={{ borderColor: count > 0 ? t.border : 'var(--border)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+                        <span style={{ fontSize: 12.5, fontWeight: 700, color: t.color }}>{t.zh}</span>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: count > 0 ? t.color : 'var(--ink-muted)' }}>
+                          {count} 次
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 3 }}>
+                        {count > 0 ? '踩坑偏多，重点防范' : '暂未踩坑'}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="card">
             <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>把大模型的“逆向出题人直觉”，练成你的考场肌肉记忆</h2>
             <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--ink-muted)' }}>
               基于 2025–2026 真实四六级精编 <strong>12 篇（48 题）+ 12 道跨考试换皮迁移微测</strong>。
-              每一篇都走「先盲解预判 → 再原文/语音核验 → 5 标签陷阱解剖 + 换皮迁移」，同时支持在顶部切到「极限盲解冲刺」专练没听清/时间不够时的兜底胜率。
+              每一篇都走「先盲解预判 → 再原文/语音核验 → 5 标签精准句子定位解剖 + 换皮迁移」，同时支持在顶部切到「极限盲解冲刺」专练没听清/时间不够时的兜底胜率。
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {['scope_overreach', 'symmetry_decoy', 'tone_premise_clash', 'focus_shift', 'over_extrapolation_trap'].map((k) => {
+              {TELL_KEYS.map((k) => {
                 const t = DISTRACTOR_TELLS[k];
                 return (
                   <span
@@ -202,7 +315,13 @@ export default function App() {
         </div>
       )}
 
-      {tab === 'blind' && <BlindRescueMode passages={passagesData} />}
+      {tab === 'blind' && (
+        <BlindRescueMode
+          passages={passagesData}
+          mistakesMap={mistakesMap}
+          onWeaknessChange={refreshWeakness}
+        />
+      )}
       {tab === 'calibration' && <CalibrationTest passages={passagesData} />}
       {tab === 'cheatsheet' && <CheatSheet />}
       {tab === 'byok' && <ByokAnalyzer />}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   Volume2,
@@ -10,11 +10,54 @@ import {
   Clock,
   ArrowRight,
   Compass,
+  Crosshair,
 } from 'lucide-react';
 import { DISTRACTOR_TELLS } from '../constants/tells';
 import { isTtsSupported, speakParagraphs, stopSpeech } from '../utils/tts';
+import { recordAttempt } from '../utils/storage';
 
-export default function StandardDrill({ passage, onBack, onComplete }) {
+function highlightEvidenceInParagraph(para, evidenceList, focusedQNum) {
+  if (!evidenceList.length) return para;
+  // Find first matching evidence snippet in this paragraph
+  for (const item of evidenceList) {
+    const snippet = item.evidence.trim();
+    if (!snippet || snippet.length < 16) continue;
+    // Try exact match first, then first 50 chars match
+    let startIdx = para.indexOf(snippet);
+    let matchLen = snippet.length;
+    if (startIdx < 0) {
+      const prefix = snippet.slice(0, Math.min(48, snippet.length));
+      startIdx = para.indexOf(prefix);
+      if (startIdx >= 0) {
+        // Extend to next sentence boundary
+        const endDot = para.indexOf('.', startIdx + prefix.length);
+        matchLen = endDot > 0 ? endDot - startIdx + 1 : Math.min(snippet.length, para.length - startIdx);
+      }
+    }
+    if (startIdx >= 0) {
+      const before = para.slice(0, startIdx);
+      const hit = para.slice(startIdx, startIdx + matchLen);
+      const after = para.slice(startIdx + matchLen);
+      const isFocused = focusedQNum === item.number;
+      return (
+        <>
+          {before}
+          <mark
+            className={`evidence-hl ${isFocused ? 'evidence-focused' : ''}`}
+            data-qnum={item.number}
+          >
+            <span className="evidence-tag">Q{item.number}</span>
+            {hit}
+          </mark>
+          {after}
+        </>
+      );
+    }
+  }
+  return para;
+}
+
+export default function StandardDrill({ passage, onBack, onComplete, onWeaknessChange }) {
   const [stage, setStage] = useState('decode'); // decode | verify | autopsy
   const [blindPicks, setBlindPicks] = useState({});
   const [finalPicks, setFinalPicks] = useState({});
@@ -29,6 +72,8 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
 
   const [reskinPick, setReskinPick] = useState(null);
   const [showZh, setShowZh] = useState(false);
+  const [focusedQNum, setFocusedQNum] = useState(null);
+  const passageBoxRef = useRef(null);
 
   useEffect(() => {
     return () => stopSpeech();
@@ -60,11 +105,42 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
     setStage('autopsy');
     const blindHits = passage.questions.filter((q) => blindPicks[q.id] === q.answer).length;
     const finalHits = passage.questions.filter((q) => finalPicks[q.id] === q.answer).length;
+
+    // Record per-question attempts into persistent weakness radar
+    passage.questions.forEach((q) => {
+      const chosen = finalPicks[q.id];
+      const chosenOpt = q.options.find((o) => o.label === chosen);
+      recordAttempt({
+        questionId: q.id,
+        passageId: passage.id,
+        chosenLabel: chosen,
+        answerLabel: q.answer,
+        chosenTell: chosenOpt?.tell,
+        mode: 'standard',
+      });
+    });
+    onWeaknessChange?.();
+
     onComplete?.(passage.id, {
       blindHits,
       finalHits,
       total: passage.questions.length,
     });
+  };
+
+  const jumpToEvidence = (qNumber) => {
+    setShowScript(true);
+    setFocusedQNum(qNumber);
+    setTimeout(() => {
+      const box = passageBoxRef.current;
+      if (!box) return;
+      const target = box.querySelector(`mark[data-qnum="${qNumber}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
   };
 
   const handlePlayTts = () => {
@@ -82,31 +158,7 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
 
   const blindHits = passage.questions.filter((q) => blindPicks[q.id] === q.answer).length;
   const finalHits = passage.questions.filter((q) => finalPicks[q.id] === q.answer).length;
-
-  const renderParagraphWithEvidence = (para, idx) => {
-    if (stage !== 'autopsy') {
-      return (
-        <p key={idx} className={`passage-para ${speakingIdx === idx ? 'speaking' : ''}`}>
-          {para}
-        </p>
-      );
-    }
-    const matchedEvidence = passage.questions
-      .map((q) => q.evidence)
-      .filter((ev) => ev && ev.length > 18 && para.includes(ev.slice(0, 36)));
-    if (!matchedEvidence.length) {
-      return (
-        <p key={idx} className={`passage-para ${speakingIdx === idx ? 'speaking' : ''}`}>
-          {para}
-        </p>
-      );
-    }
-    return (
-      <p key={idx} className={`passage-para ${speakingIdx === idx ? 'speaking' : ''}`}>
-        <span className="evidence-hl">{para}</span>
-      </p>
-    );
-  };
+  const evidenceList = passage.questions.map((q) => ({ number: q.number, evidence: q.evidence || '' }));
 
   return (
     <div>
@@ -160,6 +212,11 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
               <strong style={{ fontSize: 14 }}>
                 {passage.section === 'listening' ? '🎧 听力原文与语音核验' : '📄 阅读原文核验'}
+                {stage === 'autopsy' && (
+                  <span style={{ fontWeight: 400, fontSize: 12.5, color: 'var(--ink-muted)', marginLeft: 8 }}>
+                    （已精确标出各题证据句，点下方题目「定位原文」可直达）
+                  </span>
+                )}
               </strong>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                 {passage.section === 'listening' && isTtsSupported() && (
@@ -183,8 +240,14 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
               </div>
             </div>
             {showScript ? (
-              <div className="passage-box">
-                {passage.paragraphs.map((para, idx) => renderParagraphWithEvidence(para, idx))}
+              <div className="passage-box" ref={passageBoxRef}>
+                {passage.paragraphs.map((para, idx) => (
+                  <p key={idx} className={`passage-para ${speakingIdx === idx ? 'speaking' : ''}`}>
+                    {stage === 'autopsy'
+                      ? highlightEvidenceInParagraph(para, evidenceList, focusedQNum)
+                      : para}
+                  </p>
+                ))}
               </div>
             ) : (
               <div className="card-muted" style={{ textAlign: 'center', padding: 20, color: 'var(--ink-muted)' }}>
@@ -246,9 +309,14 @@ export default function StandardDrill({ passage, onBack, onComplete }) {
                 )}
               </div>
               {stage === 'autopsy' && (
-                <span className={`pill ${finalPicks[q.id] === q.answer ? 'pill-teal' : 'pill-danger'}`}>
-                  盲解: {blindPicks[q.id] || '-'} → 最终: {finalPicks[q.id] || '-'}（正解 {q.answer}）
-                </span>
+                <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <button className="btn btn-sm" onClick={() => jumpToEvidence(q.number)}>
+                    <Crosshair size={13} /> 定位原文
+                  </button>
+                  <span className={`pill ${finalPicks[q.id] === q.answer ? 'pill-teal' : 'pill-danger'}`}>
+                    盲解: {blindPicks[q.id] || '-'} → 最终: {finalPicks[q.id] || '-'}（正解 {q.answer}）
+                  </span>
+                </div>
               )}
             </div>
 

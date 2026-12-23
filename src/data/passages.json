@@ -2328,7 +2328,7 @@
     "subtitle": "抓主客体角色反转：人用技术 vs 技术反过来用人",
     "spotlight": "symmetry_decoy",
     "spotlightLabel": "主客体反转",
-    "calibrationRole": null,
+    "calibrationRole": "calibration_post_cet6",
     "paragraphs": [
       "The other day I had to log into a service I hadn't used before. Since I was a new user, the website decided that it needed to check I wasn't a robot and so set me a Captcha test to determine whether the user is a person or a machine.",
       "I was presented with an image of a roadside scene over which was laid a grid. My \"challenge\" was to click on each cell in the grid that contained a traffic sign. I did so, a bit irritated. Then I was presented with another image and another grid — also with a request to identify road signs. Like a lamb, I complied, after which the website accepted my input.",
@@ -2618,7 +2618,7 @@
     "subtitle": "打破“选最异类项”假口诀：用跨题逻辑锁定工作应用",
     "spotlight": "focus_shift",
     "spotlightLabel": "反假口诀典型",
-    "calibrationRole": null,
+    "calibrationRole": "calibration_pre_cet6",
     "paragraphs": [
       "Simulators are most often utilized within industries such as nuclear power, aviation and surgery where failure results in disastrous consequences. To maximize the value from a simulation learning experience, participants should immediately and directly apply their learning to a specific intervention within their organization.",
       "Most organizations aspire to deploy significant change programs, only to find them nearly impossible to implement. That is largely because successful change requires more than a vision, it requires a workforce that not only doesn't resist change, but embraces it.",

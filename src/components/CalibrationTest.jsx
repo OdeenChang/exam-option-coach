@@ -1,10 +1,25 @@
-import React, { useState } from 'react';
-import { FlaskConical, ArrowRight, CheckCircle2, Copy, AlertTriangle, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { FlaskConical, ArrowRight, CheckCircle2, Copy, AlertTriangle, Sparkles, Clock } from 'lucide-react';
 import { DISTRACTOR_TELLS } from '../constants/tells';
 
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}分${String(s).padStart(2, '0')}秒`;
+}
+
 export default function CalibrationTest({ passages }) {
-  const prePassage = passages.find((p) => p.calibrationRole === 'calibration_pre') || passages[4];
-  const postPassage = passages.find((p) => p.calibrationRole === 'calibration_post') || passages[3];
+  const [track, setTrack] = useState('CET4'); // CET4 | CET6
+
+  const prePassage =
+    track === 'CET6'
+      ? passages.find((p) => p.calibrationRole === 'calibration_pre_cet6') || passages[11]
+      : passages.find((p) => p.calibrationRole === 'calibration_pre') || passages[4];
+  const postPassage =
+    track === 'CET6'
+      ? passages.find((p) => p.calibrationRole === 'calibration_post_cet6') || passages[10]
+      : passages.find((p) => p.calibrationRole === 'calibration_post') || passages[3];
+
   const rescueCase = passages.find((p) => p.calibrationRole === 'micro_lesson_rescue') || passages[0];
   const trapCase = passages.find((p) => p.calibrationRole === 'micro_lesson_trap') || passages[1];
 
@@ -12,11 +27,38 @@ export default function CalibrationTest({ passages }) {
   const [testerName, setTesterName] = useState('');
   const [preAnswers, setPreAnswers] = useState({});
   const [preTies, setPreTies] = useState({});
+  const [preSeconds, setPreSeconds] = useState(0);
 
   const [postBlind, setPostBlind] = useState({});
   const [postTies, setPostTies] = useState({});
   const [postFinal, setPostFinal] = useState({});
+  const [postSeconds, setPostSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (step !== 'pre') return;
+    const t = setInterval(() => setPreSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [step]);
+
+  useEffect(() => {
+    if (step !== 'post_decode' && step !== 'post_verify') return;
+    const t = setInterval(() => setPostSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [step]);
+
+  const resetAll = (nextTrack = track) => {
+    setTrack(nextTrack);
+    setStep('intro');
+    setPreAnswers({});
+    setPreTies({});
+    setPreSeconds(0);
+    setPostBlind({});
+    setPostTies({});
+    setPostFinal({});
+    setPostSeconds(0);
+    setCopied(false);
+  };
 
   const preDone = prePassage.questions.every((q) => Boolean(preAnswers[q.id]));
   const postBlindDone = postPassage.questions.every((q) => Boolean(postBlind[q.id]));
@@ -36,11 +78,11 @@ export default function CalibrationTest({ passages }) {
     const blindPct = Math.round((postBlindHits / postPassage.questions.length) * 100);
     const postPct = Math.round((postFinalHits / postPassage.questions.length) * 100);
     return [
-      `【Exam Option Coach · 15分钟实战盲测成绩单】`,
+      `【Exam Option Coach · 15分钟实战盲测成绩单 (${track})】`,
       `测试者：${testerName || '匿名朋友'}`,
-      `1) 前测基准（老办法 ${prePassage.exam} ${prePassage.date} 阅读5题）：${preHits}/5 (${prePct}%)`,
+      `1) 前测基准（老办法 ${prePassage.exam} ${prePassage.date} 阅读5题，用时 ${fmtTime(preSeconds)}）：${preHits}/5 (${prePct}%)`,
       `2) 后测 Step 1 纯盲解（未看原文，仅靠选项解码）：${postBlindHits}/5 (${blindPct}%) [对比随机 25%]`,
-      `3) 后测 Step 2 原文核验最终成绩：${postFinalHits}/5 (${postPct}%) [相对前测 ${postPct - prePct >= 0 ? '+' : ''}${postPct - prePct} pp]`,
+      `3) 后测 Step 2 原文核验最终成绩（总用时 ${fmtTime(postSeconds)}）：${postFinalHits}/5 (${postPct}%) [相对前测 ${postPct - prePct >= 0 ? '+' : ''}${postPct - prePct} pp]`,
       `4) 二选一纠结题命中：前测 ${preTieQs.length ? `${preTieHits}/${preTieQs.length}` : '无标记'} → 后测 ${postTieQs.length ? `${postTieHits}/${postTieQs.length}` : '无标记'}`,
     ].join('\n');
   };
@@ -78,9 +120,32 @@ export default function CalibrationTest({ passages }) {
             <FlaskConical size={21} color="#b45309" /> 15 分钟朋友实战盲测（Friend Calibration Test）
           </h2>
           <p style={{ color: 'var(--ink-muted)', fontSize: 14 }}>
-            用同一年份、同难度的两篇 2026-06 四级真题阅读做前后对照，一次测出两个硬指标：
-            <strong>① 不看原文前的“纯盲解命中率”有没有远超 25%</strong>；<strong>② 加上原文核验后，整体成绩与二选一命中率有没有提高</strong>。
+            用同级别、同难度的两篇真题阅读做前后对照，一次测出三个硬指标：
+            <strong>① 不看原文前的“纯盲解命中率”有没有远超 25%</strong>；
+            <strong>② 加上原文核验后，整体成绩与二选一命中率有没有提高</strong>；
+            <strong>③ 做题用时有没有缩短</strong>。
           </p>
+
+          <div style={{ margin: '14px 0' }}>
+            <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>
+              选择你的备考级别：
+            </label>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                className={`btn ${track === 'CET4' ? 'btn-dark' : ''}`}
+                onClick={() => setTrack('CET4')}
+              >
+                四级 CET-4 通道（2026-06 同卷两篇）
+              </button>
+              <button
+                className={`btn ${track === 'CET6' ? 'btn-dark' : ''}`}
+                onClick={() => setTrack('CET6')}
+              >
+                六级 CET-6 通道（2025 真题两篇）
+              </button>
+            </div>
+          </div>
+
           <div style={{ maxWidth: 320, margin: '14px 0' }}>
             <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>
               你的昵称（可选，用于导出成绩单）：
@@ -93,7 +158,7 @@ export default function CalibrationTest({ passages }) {
             />
           </div>
           <button className="btn btn-primary" onClick={() => setStep('pre')}>
-            开始 5 分钟前测 <ArrowRight size={15} />
+            开始 {track} 5 分钟前测 <ArrowRight size={15} />
           </button>
         </div>
       )}
@@ -101,7 +166,10 @@ export default function CalibrationTest({ passages }) {
       {step === 'pre' && (
         <div>
           <div className="card">
-            <h3 style={{ margin: '0 0 6px' }}>阶段 1/3 · 前测基准（按你平时习惯直接做）</h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <h3 style={{ margin: 0 }}>阶段 1/3 · 前测基准（按你平时习惯直接做）</h3>
+              <span className="pill pill-warn"><Clock size={13} /> 已用时 {fmtTime(preSeconds)}</span>
+            </div>
             <p style={{ margin: '0 0 12px', fontSize: 13.5, color: 'var(--ink-muted)' }}>
               {prePassage.exam} {prePassage.date} · {prePassage.title}（5 题）。如果你在某题陷入「二选一纠结」，顺手点一下右侧标签方便统计。
             </p>
@@ -114,7 +182,7 @@ export default function CalibrationTest({ passages }) {
 
           {prePassage.questions.map((q) => (
             <div key={q.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
                 <strong>Q{q.number}. {q.stem}</strong>
                 <button
                   className={`btn btn-sm ${preTies[q.id] ? 'btn-dark' : ''}`}
@@ -186,14 +254,17 @@ export default function CalibrationTest({ passages }) {
       {step === 'post_decode' && (
         <div>
           <div className="card">
-            <h3 style={{ margin: '0 0 6px' }}>阶段 3A · 后测 Step 1（先不看原文，用刚学的方法纯盲解！）</h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <h3 style={{ margin: 0 }}>阶段 3A · 后测 Step 1（先不看原文，用刚学的方法纯盲解！）</h3>
+              <span className="pill pill-warn"><Clock size={13} /> 已用时 {fmtTime(postSeconds)}</span>
+            </div>
             <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>
               {postPassage.exam} {postPassage.date} · {postPassage.title}（5 题）。先用「范围过满 / 陪跑对称 / 语境违和」砍掉明显炮灰项，选出你的盲解预判。
             </p>
           </div>
           {postPassage.questions.map((q) => (
             <div key={q.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
                 <strong>Q{q.number}. [先隐藏题干，纯靠选项盲解]</strong>
                 <button
                   className={`btn btn-sm ${postTies[q.id] ? 'btn-dark' : ''}`}
@@ -232,7 +303,10 @@ export default function CalibrationTest({ passages }) {
       {step === 'post_verify' && (
         <div>
           <div className="card">
-            <h3 style={{ margin: '0 0 6px' }}>阶段 3B · 后测 Step 2（带着预判读原文核验）</h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <h3 style={{ margin: 0 }}>阶段 3B · 后测 Step 2（带着预判读原文核验）</h3>
+              <span className="pill pill-warn"><Clock size={13} /> 已用时 {fmtTime(postSeconds)}</span>
+            </div>
             <p style={{ margin: '0 0 12px', fontSize: 13.5, color: 'var(--ink-muted)' }}>
               刚才的盲解预判已经保留，现在扫读原文核验并修正有误的题目。
             </p>
@@ -270,11 +344,11 @@ export default function CalibrationTest({ passages }) {
 
       {step === 'report' && (
         <div className="card">
-          <h2 style={{ margin: '0 0 12px' }}>📊 15 分钟实战盲测对比诊断卡</h2>
+          <h2 style={{ margin: '0 0 12px' }}>📊 15 分钟实战盲测对比诊断卡（{track}）</h2>
           <div className="grid-3" style={{ marginBottom: 16 }}>
             <div className="stat-box">
               <div className="stat-num">{preHits}/5 ({Math.round((preHits / 5) * 100)}%)</div>
-              <div className="stat-label">前测基准（老办法）</div>
+              <div className="stat-label">前测基准 · 用时 {fmtTime(preSeconds)}</div>
             </div>
             <div className="stat-box" style={{ background: '#fffbeb', borderColor: '#fcd34d' }}>
               <div className="stat-num" style={{ color: '#b45309' }}>
@@ -286,7 +360,7 @@ export default function CalibrationTest({ passages }) {
               <div className="stat-num" style={{ color: '#047857' }}>
                 {postFinalHits}/5 ({Math.round((postFinalHits / 5) * 100)}%)
               </div>
-              <div className="stat-label">后测原文核验最终命中</div>
+              <div className="stat-label">后测最终命中 · 总用时 {fmtTime(postSeconds)}</div>
             </div>
           </div>
 
@@ -298,7 +372,7 @@ export default function CalibrationTest({ passages }) {
             <button className="btn btn-primary" onClick={handleCopy}>
               <Copy size={15} /> {copied ? '已复制！直接粘到微信发给朋友' : '一键复制成绩单'}
             </button>
-            <button className="btn" onClick={() => setStep('intro')}>重新测试</button>
+            <button className="btn" onClick={() => resetAll(track)}>重新测试</button>
           </div>
 
           <div className="callout" style={{ marginTop: 14 }}>
