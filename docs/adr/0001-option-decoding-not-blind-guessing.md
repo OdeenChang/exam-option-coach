@@ -2,12 +2,11 @@
 status: accepted
 ---
 
-# Dual-Mode Option Decoding: Passage Verification Plus Guarded Blind Rescue
+# Phase-1 North Star: Raise Human Blind-Selection Accuracy Past 50% Toward the 68.4% LLM Baseline
 
-Phase-0 black-box ablations showed that choices-only LLM inference reached 68.4% on single items and 74.6% with cross-question context (+6.1 pp), rescuing 19 items while corrupting 12 previously correct items through over-extrapolation. We therefore ship a **Dual-Mode** training design: (1) standard **Decode → Verify → Autopsy** when time and text/audio are available, and (2) **Blind Rescue** for emergency missed-audio or time-out situations, enforcing a strict "eliminate single-item distractors first; consult cross-question clues only on ties" discipline to curb the 12-item over-extrapolation failure mode.
+Live user testing revealed that combining post-hoc passage/transcript explanations with multi-box academic autopsies created cognitive overload and failed to teach actionable choices-only intuition. We therefore narrow Phase 1 to a single measurable user outcome: **raising pure blind-selection accuracy from 25% (random) to 50%+ and approaching the 68.4% single-question LLM benchmark**, using 4 plain-language blind moves (`3对1阵营法`, `砍满话/废话`, `相邻题暗线`, `主旨腔压碎细节`) plus an honest `硬骨头` tag when choices-only clues are weak. Passage text and TTS audio remain available as an optional post-answer verification drawer rather than a mandatory multi-stage gate.
 
 ## Considered Options
 
-- **Dual-Mode: Verification + Guarded Blind Rescue (chosen)**: Maximizes score ceiling when reading/listening is possible while giving learners a disciplined, measurable emergency fallback.
-- **Verification-Only (rejected)**: Leaves learners helpless when listening audio is missed or reading time runs out.
-- **Unguarded Blind Guessing (rejected)**: Encourages storyline over-extrapolation that actively flips otherwise correct single-item judgments.
+- **Blind-First 50%+ Win-Rate Trainer (chosen)**: Directly delivers the highest-value, immediately testable skill with zero post-hoc transcript spoilers.
+- **Full 3-Stage Decode–Verify–Autopsy Classroom (superseded for Phase 1)**: Too heavy and academic; hid the core blind-selection moves behind transcript explanations.
