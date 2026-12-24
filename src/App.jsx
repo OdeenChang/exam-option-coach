@@ -287,12 +287,18 @@ export default function App() {
                       <span className="pill">
                         {p.exam} · {p.date}
                       </span>
-                      <span className={`pill ${p.spotlight === 'over_extrapolation_trap' ? 'pill-danger' : 'pill-warn'}`}>
-                        {p.spotlightLabel}
-                      </span>
+                      {stat ? (
+                        <span className={`pill ${p.spotlight === 'over_extrapolation_trap' ? 'pill-danger' : 'pill-warn'}`}>
+                          {p.spotlightLabel}
+                        </span>
+                      ) : (
+                        <span className="pill">未解锁套路</span>
+                      )}
                     </div>
                     <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>{p.title}</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-muted)' }}>{p.subtitle}</p>
+                    <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-muted)' }}>
+                      {stat ? p.subtitle : '防剧透已隐藏核心套路，完成训练后解锁完整解剖。'}
+                    </p>
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 12.5 }}>

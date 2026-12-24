@@ -169,7 +169,7 @@ export default function StandardDrill({ passage, onBack, onComplete, onWeaknessC
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="pill">{passage.exam} · {passage.date}</span>
           <span className="pill pill-teal">{passage.section === 'listening' ? '听力 Listening' : '阅读 Reading'}</span>
-          <span className="pill pill-warn">{passage.spotlightLabel}</span>
+          {stage === 'autopsy' && <span className="pill pill-warn">{passage.spotlightLabel}</span>}
           {stage === 'decode' && (
             <button className="btn btn-sm" onClick={() => setTimerActive((v) => !v)}>
               <Clock size={14} /> {secondsLeft}s {timerActive ? '倒计时' : '已暂停'}
@@ -194,7 +194,11 @@ export default function StandardDrill({ passage, onBack, onComplete, onWeaknessC
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
           <div>
             <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>{passage.title}</h2>
-            <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: 13.5 }}>{passage.subtitle}</p>
+            <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: 13.5 }}>
+              {stage === 'autopsy'
+                ? passage.subtitle
+                : '做题阶段已隐藏核心套路提示，提交最终答案后揭晓复盘。'}
+            </p>
           </div>
           <button className="btn btn-sm" onClick={() => setShowZh((v) => !v)}>
             {showZh ? '隐藏选项中文' : '显示选项中文'}
