@@ -19,16 +19,6 @@ export const BLIND_MOVES = {
     oneLiner: '先划掉说满话（all/any/guarantee/soon）和“难以确定”式废话，优先挑温和限定词（may/largely）。',
     example: 'D 写着 guarantees（保证实现），直接划掉；A 带 may + initially 双重克制，直接胜出。',
   },
-  sibling_link: {
-    id: 'sibling_link',
-    name: '相邻题暗线',
-    short: '相邻题暗线',
-    color: '#0f766e',
-    bg: '#ccfbf1',
-    border: '#5eead4',
-    oneLiner: '单题看不出时，扫一眼同篇相邻题里的强动词/实词，往往直接剧透本题前提！',
-    example: 'Q5 只有 4 个动词猜不出，但 Q7 出现“恢复（Resume）补贴” → 前提必然是“暂停（Suspending）”。',
-  },
   main_tone: {
     id: 'main_tone',
     name: '主旨腔压碎细节',
@@ -41,13 +31,13 @@ export const BLIND_MOVES = {
   },
   hard_item: {
     id: 'hard_item',
-    name: '硬骨头（排成二选一即赢）',
+    name: '单题硬骨头（排成二选一即赢）',
     short: '硬骨头',
     color: '#57534e',
     bg: '#f5f5f4',
     border: '#d6d3d1',
-    oneLiner: '诚实提醒：少数题单靠选项确实线索弱，能排除 2 个炮灰把胜率从 25% 提到 50% 就很赚。',
-    example: '先划掉两个明显同义重复或反常识的陪跑项，剩下的二选一不硬编规律。',
+    oneLiner: '诚实提醒：少数题只看单题 4 项确实线索极弱，能排成二选一（50%）就算赚，绝不硬编规律。',
+    example: '比如 4 个光秃秃的动词（调整/暂停/重评/扩大），单题确实无明显破绽，直接跳过不内耗。',
   },
 };
 
@@ -55,5 +45,4 @@ export const BENCHMARKS = {
   random: 25.0,
   target: 50.0,
   llmSingle: 68.4,
-  llmCross: 74.6,
 };

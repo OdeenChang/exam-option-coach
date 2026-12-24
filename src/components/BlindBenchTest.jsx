@@ -31,7 +31,7 @@ export default function BlindBenchTest({ passages }) {
     `【四六级纯盲选胜率 5 分钟实测 (${track})】`,
     `测试者：${name || '匿名考生'}`,
     `• 裸盲选前测（不看原文 5 题）：${preHits}/5 (${prePct}%) [随机基准 25%]`,
-    `• 学完 4 招后盲选（不看原文 5 题）：${postHits}/5 (${postPct}%) [${postPct - prePct >= 0 ? '+' : ''}${postPct - prePct} pp]`,
+    `• 学完 3 招后盲选（不看原文 5 题）：${postHits}/5 (${postPct}%) [${postPct - prePct >= 0 ? '+' : ''}${postPct - prePct} pp]`,
     `• 对比 AI 单题盲选基准 (68.4%)：${postPct >= 60 ? '已逼近 AI 水平！' : postPct >= 50 ? '已突破 50% 第一目标！' : '继续练 10 题即可破 50%'}`,
   ].join('\n');
 
@@ -59,7 +59,7 @@ export default function BlindBenchTest({ passages }) {
           1. 裸盲选前测 (5 题)
         </div>
         <div className={`step-chip ${step === 'tip' ? 'active' : ['post', 'report'].includes(step) ? 'done' : ''}`}>
-          2. 1 分钟速览 4 招
+          2. 1 分钟速览 3 招
         </div>
         <div className={`step-chip ${step === 'post' ? 'active' : step === 'report' ? 'done' : ''}`}>
           3. 学后盲选后测 (5 题)
@@ -75,7 +75,7 @@ export default function BlindBenchTest({ passages }) {
             <FlaskConical size={20} color="#b45309" /> 5 分钟盲选前后对比测（验证你能不能破 50%）
           </h2>
           <p style={{ margin: '0 0 14px', fontSize: 14, color: 'var(--ink-muted)' }}>
-            全程<strong>不看原文、不看题干</strong>：先用直觉裸盲选 5 题测基准，再用 1 分钟记住 4 招，最后盲选同难度 5 题，直接看你的盲选胜率涨了多少！
+            全程<strong>不看原文、不看题干、只看单题 4 选项</strong>：先用直觉裸盲选 5 题测基准，再用 1 分钟记住 3 招，最后盲选同难度 5 题，直接看你的盲选胜率涨了多少！
           </p>
           <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
             <button className={`btn ${track === 'CET4' ? 'btn-dark' : ''}`} onClick={() => setTrack('CET4')}>
@@ -121,7 +121,7 @@ export default function BlindBenchTest({ passages }) {
           ))}
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button className="btn btn-primary" disabled={!preDone} onClick={() => setStep('tip')}>
-              提交前测，看 1 分钟 4 招速览 <ArrowRight size={15} />
+              提交前测，看 1 分钟 3 招速览 <ArrowRight size={15} />
             </button>
           </div>
         </div>
@@ -129,9 +129,9 @@ export default function BlindBenchTest({ passages }) {
 
       {step === 'tip' && (
         <div className="card">
-          <h3 style={{ margin: '0 0 10px' }}>阶段 2/3 · 1 分钟记住这 4 招，马上用进后测！</h3>
-          <div className="grid-2" style={{ marginBottom: 16 }}>
-            {['camp_3v1', 'kill_extremes', 'sibling_link', 'main_tone'].map((k) => {
+          <h3 style={{ margin: '0 0 10px' }}>阶段 2/3 · 1 分钟记住这 3 招，马上用进后测！</h3>
+          <div className="grid-3" style={{ marginBottom: 16 }}>
+            {['camp_3v1', 'kill_extremes', 'main_tone'].map((k) => {
               const m = BLIND_MOVES[k];
               return (
                 <div key={k} className="card-muted" style={{ fontSize: 13.5 }}>
@@ -157,7 +157,7 @@ export default function BlindBenchTest({ passages }) {
           <div className="card">
             <h3 style={{ margin: '0 0 4px' }}>阶段 3/3 · 学后盲选后测（{postPassage.exam} 5 题）</h3>
             <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>
-              用刚记住的 4 招（先砍满话/废话 → 看 3 对 1 阵营 → 借同篇暗线 → 选主旨腔），纯盲选这 5 题！
+              用刚记住的 3 招（先砍满话/废话 → 看 3 对 1 阵营 → 选主旨腔），纯单题盲选这 5 题！
             </p>
           </div>
           {postPassage.questions.map((q) => (
@@ -192,7 +192,7 @@ export default function BlindBenchTest({ passages }) {
               <div className="stat-num" style={{ color: postPct >= 50 ? '#047857' : '#b45309' }}>
                 {postHits}/5 ({postPct}%)
               </div>
-              <div className="stat-label">学完 4 招后盲选</div>
+              <div className="stat-label">学完 3 招后盲选</div>
             </div>
             <div className="stat-box">
               <div className="stat-num" style={{ color: '#4338ca' }}>68.4%</div>

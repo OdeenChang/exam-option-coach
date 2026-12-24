@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Shuffle,
-  Eye,
   Flag,
   RotateCcw,
   ArrowRight,
@@ -37,7 +36,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
           date: p.date,
           section: p.section,
           paragraphs: p.paragraphs,
-          siblingQuestions: p.questions.filter((sq) => sq.id !== q.id),
         }))
       ),
     [passages]
@@ -59,7 +57,9 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
       return base.filter((x) => ids.has(x.id));
     }
     if (mode === 'sprint10') {
-      return shuffle(base).slice(0, Math.min(10, base.length));
+      // Exclude the 4 unsolvable hard_items from random sprint so training stays clean & fair
+      const solvable = base.filter((x) => x.blindMove !== 'hard_item');
+      return shuffle(solvable).slice(0, Math.min(10, solvable.length));
     }
     return base;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -67,7 +67,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
 
   const [idx, setIdx] = useState(0);
   const [flagged, setFlagged] = useState({});
-  const [showSiblings, setShowSiblings] = useState(false);
   const [showZh, setShowZh] = useState(false);
   const [showEvidence, setShowEvidence] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState(-1);
@@ -82,7 +81,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
     setSpeakingIdx(-1);
     setIdx(0);
     setFlagged({});
-    setShowSiblings(false);
     setShowEvidence(false);
     setPicked(null);
     setHistory([]);
@@ -120,7 +118,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
     setIdx((i) => i + 1);
     setPicked(null);
     setFlagged({});
-    setShowSiblings(false);
     setShowEvidence(false);
   }, [idx, pool.length]);
 
@@ -134,9 +131,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
         if (map[k]) {
           e.preventDefault();
           handlePick(map[k]);
-        } else if (k === 'H') {
-          e.preventDefault();
-          setShowSiblings((v) => !v);
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -169,13 +163,12 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
 
   return (
     <div>
-      {/* Top North-Star Win-Rate Bar */}
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <div>
-            <h2 style={{ margin: '0 0 3px', fontSize: 19 }}>🎯 盲选冲刺目标：把命中率从 25% 练到 50%+（逼近 AI 68.4%）</h2>
+            <h2 style={{ margin: '0 0 3px', fontSize: 19 }}>🎯 纯单题盲选冲刺：把命中率从 25% 练到 50%+（逼近 AI 68.4%）</h2>
             <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>
-              不听音频、不看文章、不看题干，只靠眼前 4 个选项（必要时扫相邻题暗线）直接选出最高胜率答案。
+              只看眼前这 4 个选项（不看原文、不看题干、也不扯别的题，零跨题误导），练成 3 秒看穿选项破绽的直觉。
             </p>
           </div>
           <button className="btn btn-sm" onClick={() => setSeed((s) => s + 1)}>
@@ -183,7 +176,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
           </button>
         </div>
 
-        {/* Benchmark progress track */}
         <div className="card-muted" style={{ marginTop: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 6 }}>
             <div style={{ fontSize: 14, fontWeight: 700 }}>
@@ -193,7 +185,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
               </span>
             </div>
             <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-              {doneCount === 0 && '先盲选 10 题，看看你离 50% 和 AI (68.4%) 差多远'}
+              {doneCount === 0 && '先盲选 10 题，看看你离 50% 和 AI 单题 (68.4%) 差多远'}
               {doneCount > 0 && acc < 50 && `距离 50% 第一目标还差 ${(50 - acc).toFixed(1)} 个百分点`}
               {doneCount > 0 && acc >= 50 && acc < 68.4 && '🔥 已突破 50% 目标！正在逼近 AI 单题基准 (68.4%)'}
               {doneCount > 0 && acc >= 68.4 && '🏆 已追平或超越 AI 单题盲选基准 (68.4%)！'}
@@ -209,19 +201,18 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
               <span>目标 50%</span>
             </div>
             <div className="benchmark-marker ai" style={{ left: `${BENCHMARKS.llmSingle}%` }} title="AI 单题盲选 68.4%">
-              <span>AI 68.4%</span>
+              <span>AI 单题 68.4%</span>
             </div>
           </div>
         </div>
 
-        {/* Mode & filter bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, flexWrap: 'wrap', gap: 8 }}>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button className={`btn btn-sm ${mode === 'sprint10' ? 'btn-primary' : ''}`} onClick={() => setMode('sprint10')}>
               <Shuffle size={13} /> 10 题随机闯关
             </button>
             <button className={`btn btn-sm ${mode === 'move' ? 'btn-primary' : ''}`} onClick={() => setMode('move')}>
-              按 4 大招式专项练
+              按 3 大招式专项练
             </button>
             <button className={`btn btn-sm ${mode === 'full' ? 'btn-primary' : ''}`} onClick={() => setMode('full')}>
               全部 48 题顺刷
@@ -259,25 +250,23 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
         )}
       </div>
 
-      {/* Empty state */}
       {!pool.length && (
         <div className="card" style={{ textAlign: 'center', padding: 34, color: 'var(--ink-muted)' }}>
           当前筛选下没有题目{mode === 'mistakes' ? '（你的错题已经清空啦！）' : ''}，切回「10 题随机闯关」继续练手。
         </div>
       )}
 
-      {/* Finished summary */}
       {finished && (
         <div className="card" style={{ borderColor: acc >= 50 ? '#10b981' : '#f59e0b', background: acc >= 50 ? '#f0fdfa' : '#fffbeb' }}>
           <h2 style={{ margin: '0 0 8px' }}>
-            {acc >= 68.4 ? '🏆 太强了！你已经逼近/追平 AI 盲选水平' : acc >= 50 ? '🔥 达成第一目标：盲选命中率突破 50%！' : '💪 本轮完成，再练一轮冲破 50%！'}
+            {acc >= 68.4 ? '🏆 太强了！你已经逼近/追平 AI 单题盲选水平' : acc >= 50 ? '🔥 达成第一目标：纯单题盲选命中率突破 50%！' : '💪 本轮完成，再练一轮冲破 50%！'}
           </h2>
           <div className="grid-3" style={{ margin: '12px 0' }}>
             <div className="stat-box">
               <div className="stat-num" style={{ color: acc >= 50 ? '#047857' : '#b45309' }}>
                 {hitCount}/{doneCount} ({acc}%)
               </div>
-              <div className="stat-label">本轮盲选命中率</div>
+              <div className="stat-label">本轮纯单题盲选率</div>
             </div>
             <div className="stat-box">
               <div className="stat-num">+{Math.max(0, Math.round((acc - 25) * 10) / 10)} pp</div>
@@ -294,7 +283,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
         </div>
       )}
 
-      {/* Active Question Card */}
       {item && !finished && (
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
@@ -308,7 +296,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
                 {showZh ? '隐藏中文' : '选项中文'}
               </button>
               <span style={{ fontSize: 12, color: 'var(--ink-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <Keyboard size={13} /> A-D 选答 · H 看同篇 · Enter 下一题
+                <Keyboard size={13} /> A-D 选答 · Enter 下一题
               </span>
             </div>
           </div>
@@ -362,26 +350,6 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
             );
           })}
 
-          {!picked && (
-            <div style={{ marginTop: 10 }}>
-              <button className="btn btn-sm" onClick={() => setShowSiblings((v) => !v)}>
-                <Eye size={14} /> {showSiblings ? '收起同篇其他题 (H)' : '猜不出？扫一眼同篇其他题找暗线 (H)'}
-              </button>
-            </div>
-          )}
-
-          {showSiblings && (
-            <div className="card-muted" style={{ marginTop: 10, fontSize: 13 }}>
-              <strong style={{ display: 'block', marginBottom: 6 }}>同篇其他题选项（找动词前提或主题呼应）：</strong>
-              {item.siblingQuestions.map((sq) => (
-                <div key={sq.id} style={{ marginBottom: 6 }}>
-                  <strong>Q{sq.number}:</strong> {sq.options.map((o) => `${o.label}) ${o.text}`).join('  |  ')}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Super clean 3-line pure-blind human rationale */}
           {picked && moveInfo && (
             <div style={{ marginTop: 14 }}>
               <div className={`blind-feedback ${picked === item.answer ? 'hit' : 'miss'}`}>

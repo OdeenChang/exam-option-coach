@@ -36,7 +36,7 @@ export default function App() {
             className={`nav-btn ${tab === 'lesson' ? 'active' : ''}`}
             onClick={() => setTab('lesson')}
           >
-            <Sparkles size={15} /> 3 分钟学会 4 招
+            <Sparkles size={15} /> 3 分钟学会 3 招
           </button>
           <button
             className={`nav-btn highlight ${tab === 'bench' ? 'active' : ''}`}
