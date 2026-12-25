@@ -171,7 +171,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
           <div>
             <h2 style={{ margin: '0 0 3px', fontSize: 19 }}>🎯 纯单题盲选冲刺：把命中率从 25% 练到 50%+（逼近 AI 68.4%）</h2>
             <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>
-              只看眼前这 4 个选项（不看原文、不看题干、也不扯别的题，零跨题误导），练成 3 秒看穿选项破绽的直觉。
+              不看原文、不听音频（阅读保留卷面题干，听力仅看 4 选项，100% 还原真实考卷），练成 3 秒看穿选项破绽的直觉。
             </p>
           </div>
           <button className="btn btn-sm" onClick={() => setSeed((s) => s + 1)}>
@@ -306,6 +306,12 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
               </span>
             </div>
           </div>
+
+          {item.section === 'reading' && (
+            <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, color: 'var(--ink)' }}>
+              Q{item.number}. {item.stem}
+            </div>
+          )}
 
           {item.options.map((opt) => {
             const isFlagged = Boolean(flagged[opt.label]);

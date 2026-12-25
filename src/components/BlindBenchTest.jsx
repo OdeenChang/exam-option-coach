@@ -75,7 +75,7 @@ export default function BlindBenchTest({ passages }) {
             <FlaskConical size={20} color="#b45309" /> 5 分钟盲选前后对比测（验证你能不能破 50%）
           </h2>
           <p style={{ margin: '0 0 14px', fontSize: 14, color: 'var(--ink-muted)' }}>
-            全程<strong>不看原文、不看题干、只看单题 4 选项</strong>：先用直觉裸盲选 5 题测基准，再用 1 分钟记住 3 招，最后盲选同难度 5 题，直接看你的盲选胜率涨了多少！
+            全程<strong>不看原文（保留卷面题干，还原真实阅读考卷）</strong>：先用直觉裸盲选 5 题测基准，再用 1 分钟记住 3 招，最后盲选同难度 5 题，直接看你的盲选胜率涨了多少！
           </p>
           <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
             <button className={`btn ${track === 'CET4' ? 'btn-dark' : ''}`} onClick={() => setTrack('CET4')}>
@@ -104,12 +104,12 @@ export default function BlindBenchTest({ passages }) {
           <div className="card">
             <h3 style={{ margin: '0 0 4px' }}>阶段 1/3 · 裸盲选前测（{prePassage.exam} 5 题）</h3>
             <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>
-              不给原文和题干，纯按你现在的感觉盲选这 5 道题。
+              不给原文，只看卷面题干和选项，纯按你现在的感觉盲选这 5 道题。
             </p>
           </div>
           {prePassage.questions.map((q) => (
             <div key={q.id} className="card">
-              <strong style={{ display: 'block', marginBottom: 8 }}>Q{q.number}.</strong>
+              <strong style={{ display: 'block', marginBottom: 8 }}>Q{q.number}. {q.stem}</strong>
               {q.options.map((o) => (
                 <div key={o.label} className={`option-row ${prePicks[q.id] === o.label ? 'selected' : ''}`}>
                   <button className="option-main" onClick={() => setPrePicks((p) => ({ ...p, [q.id]: o.label }))}>
@@ -162,7 +162,7 @@ export default function BlindBenchTest({ passages }) {
           </div>
           {postPassage.questions.map((q) => (
             <div key={q.id} className="card">
-              <strong style={{ display: 'block', marginBottom: 8 }}>Q{q.number}.</strong>
+              <strong style={{ display: 'block', marginBottom: 8 }}>Q{q.number}. {q.stem}</strong>
               {q.options.map((o) => (
                 <div key={o.label} className={`option-row ${postPicks[q.id] === o.label ? 'selected' : ''}`}>
                   <button className="option-main" onClick={() => setPostPicks((p) => ({ ...p, [q.id]: o.label }))}>

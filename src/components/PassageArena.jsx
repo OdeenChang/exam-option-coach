@@ -324,9 +324,9 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
               )}
             </div>
 
-            {submitted && (
-              <div style={{ fontSize: 13, color: 'var(--ink-muted)', marginBottom: 8 }}>
-                真实题干：{q.stem}
+            {(activePassage.section === 'reading' || submitted) && (
+              <div style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--ink)', marginBottom: 10 }}>
+                {activePassage.section === 'listening' ? `录音问句：${q.stem}` : q.stem}
               </div>
             )}
 
