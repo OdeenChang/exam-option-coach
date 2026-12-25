@@ -48,6 +48,10 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
     [passages, selectedId]
   );
 
+  const listeningCount = useMemo(() => passages.filter((p) => p.section === 'listening').length, [passages]);
+  const readingCount = useMemo(() => passages.filter((p) => p.section === 'reading').length, [passages]);
+  const totalBankQuestions = useMemo(() => passages.reduce((a, p) => a + p.questions.length, 0), [passages]);
+
   const filtered = useMemo(
     () =>
       passages.filter((p) => {
@@ -136,7 +140,7 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
                 </span>
               </div>
               <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                已完成 {doneList.length} / {passages.length} 篇
+                已完成 {doneList.length} / {passages.length} 篇（共 {totalBankQuestions} 道 2025–2026 真题）
               </div>
             </div>
             <div className="benchmark-track">
@@ -164,9 +168,9 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
             {[
-              { id: 'ALL', label: '听力 + 阅读' },
-              { id: 'listening', label: '仅听力 (6 篇)' },
-              { id: 'reading', label: '仅阅读 (6 篇)' },
+              { id: 'ALL', label: `全部 (${passages.length} 篇)` },
+              { id: 'listening', label: `仅听力 (${listeningCount} 篇)` },
+              { id: 'reading', label: `仅阅读 (${readingCount} 篇)` },
             ].map((s) => (
               <button key={s.id} className={`btn btn-sm ${sectionFilter === s.id ? 'btn-dark' : ''}`} onClick={() => setSectionFilter(s.id)}>
                 {s.label}
@@ -182,9 +186,9 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
               <button key={p.id} className="passage-card" onClick={() => openPassage(p.id)}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                    <span className="pill">{p.exam} · {p.date}</span>
+                    <span className="pill">{p.exam} · {p.date}{p.curated ? ' · ⭐精编' : ''}</span>
                     <span className={`pill ${p.section === 'listening' ? 'pill-teal' : 'pill-indigo'}`}>
-                      {p.section === 'listening' ? '🎧 听力 3 题' : '📄 阅读 5 题'}
+                      {p.section === 'listening' ? `🎧 听力 ${p.questions.length} 题` : `📄 阅读 ${p.questions.length} 题`}
                     </span>
                   </div>
                   <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>{p.title}</h3>
@@ -223,7 +227,7 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
         <button className="btn btn-sm" onClick={() => { stopSpeech(); setSelectedId(null); }}>
-          <ArrowLeft size={14} /> 返回 12 篇列表
+          <ArrowLeft size={14} /> 返回 {passages.length} 篇列表
         </button>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="pill">{activePassage.exam} · {activePassage.date}</span>

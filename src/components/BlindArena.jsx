@@ -218,7 +218,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
               按 3 大招式专项练
             </button>
             <button className={`btn btn-sm ${mode === 'full' ? 'btn-primary' : ''}`} onClick={() => setMode('full')}>
-              全部 48 题顺刷
+              全部 {allItems.length} 题顺刷
             </button>
             <button className={`btn btn-sm ${mode === 'mistakes' ? 'btn-primary' : ''}`} onClick={() => setMode('mistakes')}>
               错题回炉 ({mistakeCount})
