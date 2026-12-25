@@ -51,12 +51,34 @@ export default function FourMovesLesson({ onStartPractice }) {
     <div>
       <div className="card">
         <h2 style={{ margin: '0 0 6px', fontSize: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Sparkles size={20} color="#0f766e" /> 3 分钟学会 3 招：纯单题怎么把盲选胜率拉到 50%+
+          <Sparkles size={20} color="#0f766e" /> 3 分钟看懂：1,740 道四六级真题验证的 4 条铁律
         </h2>
-        <p style={{ margin: 0, fontSize: 14, color: 'var(--ink-muted)' }}>
-          不扯别的题、不搞跨题脑补——只盯眼前这 4 个选项。下面 3 道全是 2026 最新真题，点一遍立刻跟上脑回路。
+        <p style={{ margin: '0 0 14px', fontSize: 14, color: 'var(--ink-muted)' }}>
+          以下每一条数字都来自对 2020–2026 真实四六级题库（1,125 道听力 + 615 道仔细阅读）的直接统计，不是拍脑袋口诀：
         </p>
+
+        <div className="grid-2" style={{ marginBottom: 10 }}>
+          <div className="card-muted" style={{ fontSize: 13.5, borderColor: '#5eead4', background: '#f0fdfa' }}>
+            <strong style={{ color: '#115e59' }}>🎧 铁律 A：听力 98.6% 顺序出题 + 位置法则</strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              <li><strong>98.6%</strong> 相邻题严格按录音顺序递增（第1题落在开头 10%，末题落在 79%）。</li>
+              <li><strong>听力第 1 题</strong>先扫后题反推主题，盲选从 <strong>55.6% → 83.3%</strong>（0 翻车）；中/末题死守单题 3 招！</li>
+              <li><strong>阅读末题</strong>回看前 4 题定全篇立场，盲选从 <strong>50.0% → 83.3%</strong>（0 翻车）！</li>
+            </ul>
+          </div>
+
+          <div className="card-muted" style={{ fontSize: 13.5, borderColor: '#fcd34d', background: '#fffbeb' }}>
+            <strong style={{ color: '#92400e' }}>⚡ 铁律 B：听力 vs 阅读底层机制完全相反！</strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              <li><strong>🎧 听力靠「视听一致」</strong>：正确项原词重合 <strong>68.2%</strong>（干扰项 42.1%），光选原词重合最高即达 <strong>61.6%</strong>；几乎没听到的选项 <strong>93.1% 是错的</strong>！</li>
+              <li><strong>📄 阅读防「原词照搬」</strong>：阅读里照搬连续原词仅 <strong>22.9%</strong> 命中（低于瞎蒙！），必须找<strong>同义替换</strong>！</li>
+              <li><strong>转折信号灯</strong>：阅读 <strong>30.7%</strong>、听力 <strong>24.6%</strong> 的答案句含转折词（but/however/actually）。</li>
+            </ul>
+          </div>
+        </div>
       </div>
+
+      <h3 style={{ margin: '18px 0 10px', fontSize: 16 }}>👇 动手点一遍：纯单题 3 大盲选招式（零原文实战）</h3>
 
       {DEMO_CASES.map((c, idx) => {
         const m = BLIND_MOVES[c.moveId];
@@ -107,7 +129,7 @@ export default function FourMovesLesson({ onStartPractice }) {
 
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
         <button className="btn btn-primary" style={{ padding: '12px 24px', fontSize: 15 }} onClick={onStartPractice}>
-          3 招看懂了！马上去刷 10 题冲破 50% <ArrowRight size={16} />
+          看懂铁律了！马上进入整篇同屏盲选 <ArrowRight size={16} />
         </button>
       </div>
     </div>

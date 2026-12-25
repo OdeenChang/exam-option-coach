@@ -29,7 +29,9 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "答非所问 选项 A 的 Adjusting 看似与原文 plans design changes 沾边，但 design changes 是 plan（计划），不是当前正在做的动作，且题干问的是 doing（现在进行）。",
-            "blindTag": "普通动作词"
+            "blindTag": "普通动作词",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "B",
@@ -38,7 +40,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "明确变动(正解) ✓"
+            "blindTag": "明确变动(正解) ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "suspending"
+            ]
           },
           {
             "label": "C",
@@ -47,7 +53,9 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "选项 C 的 Reevaluating 在录音中没有对应表述，属于凭空捏造。",
-            "blindTag": "偏弱过程词"
+            "blindTag": "偏弱过程词",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -56,7 +64,9 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "选项 D 的 Expanding it 容易被 increase access to the program 诱惑，但 increase access 是 plans（未来设计目标），且项目当前是暂停而非扩张。",
-            "blindTag": "明确变动"
+            "blindTag": "明确变动",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "B",
@@ -73,7 +83,11 @@
         },
         "blindMove": "hard_item",
         "cutFirst": "诚实说：这 4 个光秃秃的动词（调整/暂停/重评/扩大）没有任何词面破绽，纯单题属于“无解硬骨头”。",
-        "whyPick": "真要单题硬蒙，新闻报道更爱报有明确动作变化的「暂停（B）」或「扩大（D）」，但本题单题确实无法稳拿，考场上跳过纠结最划算。"
+        "whyPick": "真要单题硬蒙，新闻报道更爱报有明确动作变化的「暂停（B）」或「扩大（D）」，但本题单题确实无法稳拿，考场上跳过纠结最划算。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（听力第1题）：扫一眼同屏末题 Q7 C 项出现「Resume its electric bike incentive program（恢复补贴项目）」，明年要“恢复”，开头第 1 题必然是「暂停（Suspending）」，直接锁死 B！"
       },
       {
         "id": "G28_Q6",
@@ -87,7 +101,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "选项 A 把 $400 in government funds 和 launched in April 两个原词拼凑成 buy an electric bike for $400 in April，但原文说的是申请 $400 资金，不是花 $400 买车；April 是项目启动时间，不是买车时间。",
-            "blindTag": "时间金额绑死凑数"
+            "blindTag": "时间金额绑死凑数",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "electric",
+              "bike",
+              "april"
+            ]
           },
           {
             "label": "B",
@@ -96,7 +116,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "选项 B 盗用原文 buying an electric bike，但原文说的是申请政府补贴，不是直接打折；discount 在录音中并未出现。",
-            "blindTag": "偏笼统二选一"
+            "blindTag": "偏笼统二选一",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "first",
+              "electric",
+              "bike"
+            ]
           },
           {
             "label": "C",
@@ -105,7 +131,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "选项 C 的 after-sale service 在原文中没有对应内容，属于无中生有。",
-            "blindTag": "商家售后跑偏"
+            "blindTag": "商家售后跑偏",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -114,7 +142,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "政府补贴标准表述 ✓"
+            "blindTag": "政府补贴标准表述 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "government",
+              "funds"
+            ]
           }
         ],
         "answer": "D",
@@ -128,7 +161,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 C（免费售后服务是商家套路，不像政府补贴项目）和 A（限定“4月用400美元买车”太碎太死）。",
-        "whyPick": "政府激励项目（incentive program）最标准的受益方式是“符合条件可拿政府补贴款（D：get $1,200 from government funds if they qualified）”，措辞严谨完整。"
+        "whyPick": "政府激励项目（incentive program）最标准的受益方式是“符合条件可拿政府补贴款（D：get $1,200 from government funds if they qualified）”，措辞严谨完整。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G28_Q7",
@@ -142,7 +179,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "选项 A 把 $400 和 put 4,400 electric bikes on the streets 拼凑成 Put 400 more electric bikes on its streets，数字和时态都错了。",
-            "blindTag": "具体数量凑数"
+            "blindTag": "具体数量凑数",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "put",
+              "electric",
+              "bikes",
+              "streets"
+            ]
           },
           {
             "label": "B",
@@ -151,7 +195,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "选项 B 的 8 percent 在原文中没有依据，可能是把 68% of the program funding 误听或篡改而来。",
-            "blindTag": "精确百分比凑数"
+            "blindTag": "精确百分比凑数",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "increase",
+              "program",
+              "funding"
+            ]
           },
           {
             "label": "C",
@@ -160,7 +210,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "具体落地政策动作 ✓"
+            "blindTag": "具体落地政策动作 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "resume",
+              "electric",
+              "bike",
+              "incentive",
+              "program"
+            ]
           },
           {
             "label": "D",
@@ -169,7 +227,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 选项 D 盗用原文 invested $8.6 million into the local economy，但原文用的是 invested（已完成），而题干问的是 expect to do early next year（未来计划），时态不符。",
-            "blindTag": "画大饼偏空"
+            "blindTag": "画大饼偏空",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "local",
+              "economy"
+            ]
           }
         ],
         "answer": "C",
@@ -183,7 +246,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A（投放400辆车太具体）和 B（预算涨8%这种精确小数字常是凑数干扰项）。",
-        "whyPick": "D（向当地经济投数百万美元）画饼偏空；C（恢复电动自行车补贴项目）具体又完整，最像城市新闻的落地动作，选 C。"
+        "whyPick": "D（向当地经济投数百万美元）画饼偏空；C（恢复电动自行车补贴项目）具体又完整，最像城市新闻的落地动作，选 C。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -242,7 +309,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 录音明确说 both diets had the same amounts of nutrients，即两种饮食营养成分相同；选项 A 却说 smaller amounts of nutrients，与原文相反。",
-            "blindTag": "偏单一事实"
+            "blindTag": "偏单一事实",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "amounts",
+              "nutrients",
+              "diets"
+            ]
           },
           {
             "label": "B",
@@ -251,7 +324,9 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "录音只提到 they consumed about 500 more calories per day，给出了具体数字，从未说 contribution to calorie consumption is hard to determine。",
-            "blindTag": "假学术废话(难以确定)"
+            "blindTag": "假学术废话(难以确定)",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "C",
@@ -260,7 +335,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音说 make up as much as 60% of the average American diet，而 nearly half 约等于 50%，数字被偷换；同时它用了 average American diet 这一原词来增强诱惑力。",
-            "blindTag": "背景比例细节"
+            "blindTag": "背景比例细节",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "average",
+              "american",
+              "diet"
+            ]
           },
           {
             "label": "D",
@@ -269,7 +350,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "完整因果主旨腔 ✓"
+            "blindTag": "完整因果主旨腔 ✓",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "low",
+              "price",
+              "convenience",
+              "health"
+            ]
           }
         ],
         "answer": "D",
@@ -283,7 +371,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 B（「对热量的贡献难以确定」属于“测不出来”型消极废话，科普新研究结论极少选这个）和 C（具体比例“近一半”偏背景细节）。",
-        "whyPick": "A 只说营养少，D 完整点出“低价与便利对健康产生负面影响”——既有原因又有后果，最像新研究的核心主旨句。"
+        "whyPick": "A 只说营养少，D 完整点出“低价与便利对健康产生负面影响”——既有原因又有后果，最像新研究的核心主旨句。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": null
       },
       {
         "id": "G11_Q20",
@@ -297,7 +389,11 @@
             "isCorrect": false,
             "tell": "over_extrapolation_trap",
             "why": "张冠李戴 录音先说 other research has linked them to a higher risk of cancer and obesity，随后才讲新试验发现 'causes people to overeat'；选项 A 把 'overeating' 这个结果张冠李戴到 oth…",
-            "blindTag": "行为诱因(二选一)"
+            "blindTag": "行为诱因(二选一)",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "overeat"
+            ]
           },
           {
             "label": "B",
@@ -306,7 +402,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 录音 both diets had the same amounts of nutrients, like sugar, fat, fiber and salt 说明营养成分含量相同，选项 B 却说 A lack of nutrients like fiber，与原文相反。",
-            "blindTag": "定义类常识废话"
+            "blindTag": "定义类常识废话",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "nutrients",
+              "like",
+              "fiber"
+            ]
           },
           {
             "label": "C",
@@ -315,7 +417,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "典型严重健康后果 ✓"
+            "blindTag": "典型严重健康后果 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "higher",
+              "risk",
+              "cancer",
+              "obesity"
+            ]
           },
           {
             "label": "D",
@@ -324,7 +433,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音 sugar, fat and salt didn't seem to be what caused people to overeat 表明糖、脂肪、盐并非导致暴食的原因；选项 D 却说 'A greater intake of sugar and salt'，把原文的否定/排除偷换成了肯定的…",
-            "blindTag": "定义类常识废话"
+            "blindTag": "定义类常识废话",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "sugar",
+              "salt"
+            ]
           }
         ],
         "answer": "C",
@@ -341,7 +455,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 B（缺纤维）和 D（糖盐摄入多）——这两句几乎是“加工食品”的定义废话，不需要专门拿“其他研究”来挂钩。",
-        "whyPick": "在 A（暴食欲望）和 C（更高的癌症和肥胖风险）二选一时，健康科普里“研究将某食物与……挂钩”最常落脚在明确疾病后果（癌症与肥胖），选 C。"
+        "whyPick": "在 A（暴食欲望）和 C（更高的癌症和肥胖风险）二选一时，健康科普里“研究将某食物与……挂钩”最常落脚在明确疾病后果（癌症与肥胖），选 C。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G11_Q21",
@@ -355,7 +473,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "唯一反方向阵营 ✓"
+            "blindTag": "唯一反方向阵营 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "quickly"
+            ]
           },
           {
             "label": "B",
@@ -364,7 +486,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 录音 you're not giving your guts enough time to signal to your brain that you've had enough calories and that you're full 说明大脑更晚收到饱腹信号；选项 B 说 Feel…",
-            "blindTag": "慢吃健康阵营(3v1)"
+            "blindTag": "慢吃健康阵营(3v1)",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "full"
+            ]
           },
           {
             "label": "C",
@@ -373,7 +499,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "录音 Highly processed food tends to be softer, which makes it easier to chew and swallow 只说更容易咀嚼吞咽，并未说人们会 chew thoroughly；恰恰相反，软食更可能减少咀嚼。",
-            "blindTag": "慢吃健康阵营(3v1)"
+            "blindTag": "慢吃健康阵营(3v1)",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "chew"
+            ]
           },
           {
             "label": "D",
@@ -382,7 +512,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "录音 easier to chew and swallow 表示吞咽更容易、更快，而选项 D 'Swallow bit by bit' 暗示慢、分小口吞，语义相反。",
-            "blindTag": "慢吃健康阵营(3v1)"
+            "blindTag": "慢吃健康阵营(3v1)",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "swallow"
+            ]
           }
         ],
         "answer": "A",
@@ -396,7 +530,11 @@
         },
         "blindMove": "camp_3v1",
         "cutFirst": "一眼看出阵营：B（更快吃饱）、C（细嚼慢咽）、D（一小口一小口咽）三个全都是“慢吃/健康吃法”阵营！",
-        "whyPick": "经典 3 对 1 阵营法：B/C/D 方向完全一致，只有 A（吃得更快）站在对面，而且符合“加工食品让人不知不觉吃多”的负面基调，3 秒秒选 A！"
+        "whyPick": "经典 3 对 1 阵营法：B/C/D 方向完全一致，只有 A（吃得更快）站在对面，而且符合“加工食品让人不知不觉吃多”的负面基调，3 秒秒选 A！",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -455,7 +593,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "反差新闻点 ✓"
+            "blindTag": "反差新闻点 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "now"
+            ]
           },
           {
             "label": "B",
@@ -464,7 +606,9 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 录音说差距在 closing，而 It keeps increasing. 说持续扩大，正好相反。",
-            "blindTag": "惯性延续(二选一)"
+            "blindTag": "惯性延续(二选一)",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "C",
@@ -473,7 +617,9 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "张冠李戴 录音提到过去差距通常约 one percentage point，七月扩大到 2.6 percentage points，但这些都是铺垫；It has remained huge. 把过去某一时刻的较大差距偷换成“一直很大”，与 now closing 矛盾。",
-            "blindTag": "无变化缺乏新闻点"
+            "blindTag": "无变化缺乏新闻点",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -482,7 +628,9 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "closing 只表示“缩小”，不等于“完全消失”；It will soon disappear. 把趋势推向极端，录音未提。",
-            "blindTag": "满话(马上消失)"
+            "blindTag": "满话(马上消失)",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "A",
@@ -496,7 +644,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 D（soon disappear 马上彻底消失，说得太满！）和 C（一直很大，缺乏新闻变化点）。",
-        "whyPick": "剩下 A（正在缩小）和 B（继续扩大）二选一：新闻报道跳槽薪资差时，“红利见顶、差距正在收窄（A）”比“继续疯涨”更有新闻反差感，选 A。"
+        "whyPick": "剩下 A（正在缩小）和 B（继续扩大）二选一：新闻报道跳槽薪资差时，“红利见顶、差距正在收窄（A）”比“继续疯涨”更有新闻反差感，选 A。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（听力第1题）：扫一眼同屏 Q17「slowing down（放缓）」和 Q18「Cooling（降温）」，全篇基调是劳动力市场降温，第 1 题直接锁死 A「正在缩小（narrowing）」！"
       },
       {
         "id": "G13_Q17",
@@ -510,7 +662,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音提到 7.3% 和 5.4%，而 It is fluctuating between 5-7%. 把这两个数字捏成一个“5%-7% 之间波动”的说法，但录音说的是两类人各自的平均涨幅，并非整体在 5-7% 之间波动。",
-            "blindTag": "精确区间凑数"
+            "blindTag": "精确区间凑数",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "between"
+            ]
           },
           {
             "label": "B",
@@ -519,7 +675,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "直击增速本身 ✓"
+            "blindTag": "直击增速本身 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "slowing",
+              "down",
+              "everyone"
+            ]
           },
           {
             "label": "C",
@@ -528,7 +690,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 录音说跳槽者 7.3%、留任者 5.4%，即跳槽者更快；It is faster for those who stay in their jobs. 把比较对象的关系说反了。",
-            "blindTag": "违背职场常识"
+            "blindTag": "违背职场常识",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "stay",
+              "jobs"
+            ]
           },
           {
             "label": "D",
@@ -537,7 +704,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音全文未出现 inflation 一词，It is inadequate for dealing with inflation. 是利用考生常识（工资增长跑不赢通胀）编造的无中生有选项。",
-            "blindTag": "引入新概念(通胀)"
+            "blindTag": "引入新概念(通胀)",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "B",
@@ -554,7 +723,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A（精确区间 5-7% 常是凑数细节）和 C（留任比跳槽涨得更快，明显违背职场常识）。",
-        "whyPick": "在 B（全员增速放缓）和 D（跑不赢通胀）二选一时：B 是对“工资增速本身”的直接判断，D 引入了额外的“通胀”概念（容易偏题），选 B。"
+        "whyPick": "在 B（全员增速放缓）和 D（跑不赢通胀）二选一时：B 是对“工资增速本身”的直接判断，D 引入了额外的“通胀”概念（容易偏题），选 B。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G13_Q18",
@@ -568,7 +741,9 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 录音说市场 likely cooling，Booming. 表示繁荣火热，方向完全相反；且录音提到 demand for workers has reached or is nearing its peak，暗示上升空间已尽。",
-            "blindTag": "过于乐观夸张"
+            "blindTag": "过于乐观夸张",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "B",
@@ -577,7 +752,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音说 cooling（降温），Stabilizing. 说稳定，是两个不同的状态；降温意味着从高点回落，稳定则意味着保持不变。",
-            "blindTag": "偏静态中性(二选一)"
+            "blindTag": "偏静态中性(二选一)",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "C",
@@ -586,7 +763,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音没有提到 labor market 在 struggling；文中说的是工资增长放缓、市场降温，这是周期性描述，并非“ struggling（挣扎）”这种带有困难色彩的评价。",
-            "blindTag": "悲观语气过重"
+            "blindTag": "悲观语气过重",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -595,7 +774,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "财经新闻高频标准词 ✓"
+            "blindTag": "财经新闻高频标准词 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "cooling"
+            ]
           }
         ],
         "answer": "D",
@@ -609,7 +792,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A（Booming 繁荣，语气太乐观夸张）和 C（Struggling 苦苦挣扎，语气太悲观过重）。",
-        "whyPick": "在 B（Stabilizing）和 D（Cooling）二选一时，财经新闻形容劳动力市场放缓但没崩盘，最高频、最地道的新闻标准词就是 Cooling（降温），选 D。"
+        "whyPick": "在 B（Stabilizing）和 D（Cooling）二选一时，财经新闻形容劳动力市场放缓但没崩盘，最高频、最地道的新闻标准词就是 Cooling（降温），选 D。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -673,7 +860,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "being selfish was more advantageous than cooperating ↔ bring certain benefits The benefit may be short-lived, however. ↔ in the short term It may bring certain …",
-            "blindTag": "三重温和限定词 ✓"
+            "blindTag": "三重温和限定词 ✓",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "short"
+            ]
           },
           {
             "label": "B",
@@ -682,7 +873,9 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 It usually yields more disadvantages than advantages.与原文'being selfish was more advantageous than cooperating'直接矛盾。",
-            "blindTag": "泛泛对比"
+            "blindTag": "泛泛对比",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "C",
@@ -691,7 +884,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It serves individual interest rather than a collective's.把实验设计中的'selfish interests'和'greater good'篡改为研究结论，但原文并未说研究发现自私服务于个人而非集体。",
-            "blindTag": "定义式废话"
+            "blindTag": "定义式废话",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "individual"
+            ]
           },
           {
             "label": "D",
@@ -700,7 +897,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 It may give way to cooperating in the long run.借用了原文'in the long run'，但把'players who cooperated did better in the long run'说成'selfish may give wa…",
-            "blindTag": "方向偏乐观"
+            "blindTag": "方向偏乐观",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "cooperating",
+              "long",
+              "run"
+            ]
           }
         ],
         "answer": "A",
@@ -714,7 +917,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 C（“自私服务个人而非集体”属于同义反复废话，不需要“最新研究”去发现）和 B（usually 泛泛而谈）。",
-        "whyPick": "A（may bring certain benefits in the short term）连用 may + certain + short term 三个克制限定词，典型科普研究新发现腔调，选 A。"
+        "whyPick": "A（may bring certain benefits in the short term）连用 may + certain + short term 三个克制限定词，典型科普研究新发现腔调，选 A。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G01_Q52",
@@ -728,7 +935,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They are overwhelmingly different in the amounts of genes.将原文对双胞胎基因共享比例的客观描述改写成研究结论，且改变了比较对象。",
-            "blindTag": "反常识+极端词"
+            "blindTag": "反常识+极端词",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "genes"
+            ]
           },
           {
             "label": "B",
@@ -737,7 +948,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "genetic effects on behaviors ↔ behavior is largely determined by their genetic traits overwhelming evidence ↔ largely determined One's behavior is largely deter…",
-            "blindTag": "双胞胎研究标准结论 ✓"
+            "blindTag": "双胞胎研究标准结论 ✓",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "behavior",
+              "genetic",
+              "traits"
+            ]
           },
           {
             "label": "C",
@@ -746,7 +963,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "One's biological roots can be identified by their genes.中的'biological roots'来自本段背景句，而'can be identified'夸大了研究进展，不是双胞胎研究的直接发现。",
-            "blindTag": "措辞偏绝对(识别根源)"
+            "blindTag": "措辞偏绝对(识别根源)",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "biological",
+              "roots",
+              "identified",
+              "genes"
+            ]
           },
           {
             "label": "D",
@@ -755,7 +979,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They differ from each other in their behavior patterns.在原文没有对应信息，原文关注的是基因对行为的影响，而非双胞胎行为模式之间的差异。",
-            "blindTag": "过于笼统"
+            "blindTag": "过于笼统",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "each",
+              "other",
+              "behavior"
+            ]
           }
         ],
         "answer": "B",
@@ -769,7 +999,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 A（overwhelmingly different 极其不同，且同卵双胞胎基因本来就几乎相同，反常识！）和 D（太泛）。",
-        "whyPick": "双胞胎研究（twins）在科普文里 90% 用来证明“遗传对行为有重要影响”，B（largely determined by genetic traits）最克制贴切。"
+        "whyPick": "双胞胎研究（twins）在科普文里 90% 用来证明“遗传对行为有重要影响”，B（largely determined by genetic traits）最克制贴切。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G01_Q53",
@@ -783,7 +1017,13 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "A gene-related selfish behavior in preschool children.只截取了定位句后半句，忽略了作者首先'identified a gene linked to altruistic behavior'这一核心对象。",
-            "blindTag": "偏狭隘局部"
+            "blindTag": "偏狭隘局部",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "gene",
+              "selfish",
+              "behavior"
+            ]
           },
           {
             "label": "B",
@@ -792,7 +1032,13 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Key factors that determine one's altruistic behavior.用复数'Key factors'和'determine'，把原文仅识别的一个基因及其关联上升为决定利他行为的多个关键因素，过度推断。",
-            "blindTag": "范围过满(determine)"
+            "blindTag": "范围过满(determine)",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "key",
+              "altruistic",
+              "behavior"
+            ]
           },
           {
             "label": "C",
@@ -801,7 +1047,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "identified a gene linked to altruistic(利他的) behavior ↔ A specific gene associated with altruistic behavior. a gene ↔ A specific gene A specific gene associated …",
-            "blindTag": "克制科研表述(associated) ✓"
+            "blindTag": "克制科研表述(associated) ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "specific",
+              "gene",
+              "associated",
+              "altruistic",
+              "behavior"
+            ]
           },
           {
             "label": "D",
@@ -810,7 +1064,11 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Roles played by genes in shaping one's character.用'shaping one's character'替换了原文'altruistic behavior'，并把范围扩大到'genes in shaping character'，属于上位的过度泛化。",
-            "blindTag": "范围太空泛"
+            "blindTag": "范围太空泛",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "genes"
+            ]
           }
         ],
         "answer": "C",
@@ -824,7 +1082,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 B（Key factors that determine 决定性关键因素，范围过满！）和 D（基因塑造性格的作用，太空太大）。",
-        "whyPick": "科学家的“最近一项具体研究”通常只敢宣称“发现了与某行为相关的特定基因（C：A specific gene associated with...）”，克制精准，选 C。"
+        "whyPick": "科学家的“最近一项具体研究”通常只敢宣称“发现了与某行为相关的特定基因（C：A specific gene associated with...）”，克制精准，选 C。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G01_Q54",
@@ -838,7 +1100,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "cooperative behavior may have evolved first among relatives ↔ It may have initially originated in individuals linked by blood. may have evolved ↔ may have initi…",
-            "blindTag": "双重温和词+进化常识 ✓"
+            "blindTag": "双重温和词+进化常识 ✓",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "individuals",
+              "linked",
+              "blood"
+            ]
           },
           {
             "label": "B",
@@ -847,7 +1115,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It may have caused the diversification of communities.将原文'As communities diversified, mutual support could have broadened'中的时间伴随关系改写成因果关系。",
-            "blindTag": "因果跳跃"
+            "blindTag": "因果跳跃",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "communities"
+            ]
           },
           {
             "label": "C",
@@ -856,7 +1128,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It helps to build relationships among blood-related people.把原文'promote the continuation of their genetic line'改写为'build relationships among blood-rela…",
-            "blindTag": "逻辑倒置"
+            "blindTag": "逻辑倒置",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "among",
+              "blood"
+            ]
           },
           {
             "label": "D",
@@ -865,7 +1142,12 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It guarantees the achievement of goals otherwise unattainable.用'guarantees'替换了原文'higher chances'和'can work together'中的可能性，属于程度上的过度推断。",
-            "blindTag": "满话炮灰(guarantees)"
+            "blindTag": "满话炮灰(guarantees)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "goals",
+              "unattainable"
+            ]
           }
         ],
         "answer": "A",
@@ -879,7 +1161,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 D（guarantees 保证实现，超级满话炮灰！）。再砍 B（引发群体多样化，因果跳跃太大）。",
-        "whyPick": "A（may have initially originated in individuals linked by blood）带 may + initially 双重温和限定，且完全符合进化生物学“亲缘选择”常识，选 A。"
+        "whyPick": "A（may have initially originated in individuals linked by blood）带 may + initially 双重温和限定，且完全符合进化生物学“亲缘选择”常识，选 A。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G01_Q55",
@@ -893,7 +1179,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "Cooperative behavior is evident among identical twins.在末段没有对应信息，原文只说'almost no behavior is entirely genetic, even among identical twins'，并未讨论同卵双胞胎中合作行…",
-            "blindTag": "局部细节"
+            "blindTag": "局部细节",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "cooperative",
+              "behavior",
+              "among",
+              "identical",
+              "twins"
+            ]
           },
           {
             "label": "B",
@@ -902,7 +1196,13 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 One is born either cooperative or non-cooperative.用'either...or'表达先天固定二分，与原文'depends on a variety of genetic and environmental influences'及'uniq…",
-            "blindTag": "非黑即白满话"
+            "blindTag": "非黑即白满话",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "born",
+              "cooperative",
+              "non"
+            ]
           },
           {
             "label": "C",
@@ -911,7 +1211,12 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 Genes determine one's tendency to cooperate.只看见'genetic'却忽略了'not entirely genetic'和'environmental influences'，属于抓半句的相反理解。",
-            "blindTag": "绝对决定论"
+            "blindTag": "绝对决定论",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "genes",
+              "cooperate"
+            ]
           },
           {
             "label": "D",
@@ -920,7 +1225,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "Culture, schooling and parenting are important determinants of cooperation. ↔ Cooperative behavior may be cultivated. depends on a variety of genetic and enviro…",
-            "blindTag": "温和+经典结尾腔 ✓"
+            "blindTag": "温和+经典结尾腔 ✓",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "cooperative",
+              "behavior"
+            ]
           }
         ],
         "answer": "D",
@@ -934,7 +1244,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 B（born either...or 天生非黑即白，极端绝对！）和 C（Genes determine 基因决定论，太满！）。",
-        "whyPick": "科普文最后一段的经典收尾套路：前面讲完基因，结尾必拉回“后天也可以培养（D：Cooperative behavior may be cultivated）”，温和又有教育意义！"
+        "whyPick": "科普文最后一段的经典收尾套路：前面讲完基因，结尾必拉回“后天也可以培养（D：Cooperative behavior may be cultivated）”，温和又有教育意义！",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（阅读末题）：前 4 题先讲基因与遗传影响，科普文末题几乎总会拉回温和收束（同时砍掉 B 非黑即白、C 绝对决定论），锁死 D「合作行为可以被培养（may be cultivated）」！"
       }
     ],
     "reskinDrill": {
@@ -999,7 +1313,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "It is an emotion as contrasted with thoughts.在原文Disgust is a universal human emotion.基础上添加了未出现的\"as contrasted with thoughts\"，把客观陈述偷换成对立关系。",
-            "blindTag": "生硬对比"
+            "blindTag": "生硬对比",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "emotion"
+            ]
           },
           {
             "label": "B",
@@ -1008,7 +1326,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 It is a concept beyond children's understanding.截取了do not achieve an understanding of the concept until they are around four years old中的否定，却忽略\"u…",
-            "blindTag": "反常识"
+            "blindTag": "反常识",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "concept",
+              "children",
+              "understanding"
+            ]
           },
           {
             "label": "C",
@@ -1017,7 +1341,9 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "physical disgust, which protects us from eating or touching things that could be dangerous for us ↔ It is a mechanism to keep us from being harmed. It is a mech…",
-            "blindTag": "标准生物学功能表述 ✓"
+            "blindTag": "标准生物学功能表述 ✓",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -1026,7 +1352,11 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It is an experience gained from any form of danger.将定位句中的\"protects us from eating or touching things that could be dangerous\"改为\"experience gained from…",
-            "blindTag": "满话(any form)"
+            "blindTag": "满话(any form)",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "experience"
+            ]
           }
         ],
         "answer": "C",
@@ -1040,7 +1370,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 D（any form of danger 任何形式的危险，any 属于典型满话！）和 B（超出儿童理解，与生理厌恶反常识）。",
-        "whyPick": "生理厌恶（physical disgust）最符合生物学常识的功能就是“保护我们免受伤害的机制（C：a mechanism to keep us from being harmed）”，选 C。"
+        "whyPick": "生理厌恶（physical disgust）最符合生物学常识的功能就是“保护我们免受伤害的机制（C：a mechanism to keep us from being harmed）”，选 C。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G04_Q47",
@@ -1054,7 +1388,11 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It tends to appear in various forms of wrongdoing.把Examples of moral disgust are stealing, lying or cheating.中的举例包装成\"moral disgust本身以多种形式出现\"，混淆了\"触发它的行…",
-            "blindTag": "没说出核心功能"
+            "blindTag": "没说出核心功能",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "wrongdoing"
+            ]
           },
           {
             "label": "B",
@@ -1063,7 +1401,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It is just as annoying to people as physical disgust.使用just as...as结构，但原文从未比较两种厌恶的annoying程度，也未评价其是否annoying。",
-            "blindTag": "口语情绪化"
+            "blindTag": "口语情绪化",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "physical",
+              "disgust"
+            ]
           },
           {
             "label": "C",
@@ -1072,7 +1415,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 It is a term used by common folk to describe anger.源于Some say that when we refer to disgust in relation to moral issues, we are using disgust as …",
-            "blindTag": "轻率偏题"
+            "blindTag": "轻率偏题",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "used",
+              "anger"
+            ]
           },
           {
             "label": "D",
@@ -1081,7 +1429,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "protects us from engaging in activities that can be perceived as morally wrong ↔ It stops people from doing anything morally wrong. It stops people from doing a…",
-            "blindTag": "清晰点出核心功能 ✓"
+            "blindTag": "清晰点出核心功能 ✓",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "morally",
+              "wrong"
+            ]
           }
         ],
         "answer": "D",
@@ -1095,7 +1448,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 B（和生理厌恶一样烦人，太口语情绪化）和 C（老百姓形容愤怒的词，偏轻率）。",
-        "whyPick": "A 只说“出现在各种错事中”没点出本质，D（阻止人做不道德的事）直接给出了“道德厌恶”的核心社会功能，结构最完整，选 D。"
+        "whyPick": "A 只说“出现在各种错事中”没点出本质，D（阻止人做不道德的事）直接给出了“道德厌恶”的核心社会功能，结构最完整，选 D。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G04_Q48",
@@ -1109,7 +1466,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "social component to it. Children learn about emotions in many different ways ↔ It needs to be learnt through social interactions. It needs to be learnt through …",
-            "blindTag": "发展心理学标准答案 ✓"
+            "blindTag": "发展心理学标准答案 ✓",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "social"
+            ]
           },
           {
             "label": "B",
@@ -1118,7 +1479,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They have little control over its learning process.引入control概念，但原文Children learn about emotions in many different ways只说学习方式多，未涉及控制程度。",
-            "blindTag": "措辞生硬"
+            "blindTag": "措辞生硬",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "C",
@@ -1127,7 +1490,9 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It is too complex for them to acquire.用too...to结构把原文的\"late\"和\"social component\"臆断为复杂度问题，原文未出现complex或acquire difficulty。",
-            "blindTag": "过于绝对"
+            "blindTag": "过于绝对",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -1136,7 +1501,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 Their parents seldom talk about emotions.与children whose parents talk about emotions often have a better emotional understanding than children w…",
-            "blindTag": "违背生活常识"
+            "blindTag": "违背生活常识",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "parents",
+              "talk",
+              "emotions"
+            ]
           }
         ],
         "answer": "A",
@@ -1150,7 +1521,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 D（父母很少谈情绪，违背常识！）和 C（太复杂以至于学不会，太绝对）。",
-        "whyPick": "发展心理学里“某能力在儿童期出现较晚”的标准解释就是“需要通过社会互动后天习得（A：learnt through social interactions）”，选 A。"
+        "whyPick": "发展心理学里“某能力在儿童期出现较晚”的标准解释就是“需要通过社会互动后天习得（A：learnt through social interactions）”，选 A。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G04_Q49",
@@ -1164,7 +1539,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "What parents tell children against moral wrongdoing.把how parents and children talk about disgust中的talk about disgust替换为tell children against moral wro…",
-            "blindTag": "偏狭隘"
+            "blindTag": "偏狭隘",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "parents",
+              "children",
+              "moral",
+              "wrongdoing"
+            ]
           },
           {
             "label": "B",
@@ -1173,7 +1555,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 What parents and children link moral wrongdoing to.对应的是they linked this type of moral wrongdoing with the emotion of anger and not disgust.，这是实验结…",
-            "blindTag": "强干扰项(二选一)"
+            "blindTag": "强干扰项(二选一)",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "parents",
+              "children",
+              "moral",
+              "wrongdoing"
+            ]
           },
           {
             "label": "C",
@@ -1182,7 +1571,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "How moral disgust is seen by children aged 4, 6 and 8.把four-, six- or eight-year-old children中的年龄信息放大为研究核心，但原文研究的是父母与孩子如何谈disgust，而非儿童如何看待moral disgus…",
-            "blindTag": "细节过碎"
+            "blindTag": "细节过碎",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "moral",
+              "disgust",
+              "children"
+            ]
           },
           {
             "label": "D",
@@ -1191,7 +1586,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "how parents and children talk about disgust ↔ How disgust is discussed between parents and children. How disgust is discussed between parents and children.与how …",
-            "blindTag": "实验对象最完整 ✓"
+            "blindTag": "实验对象最完整 ✓",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "disgust",
+              "parents",
+              "children"
+            ]
           }
         ],
         "answer": "D",
@@ -1205,7 +1606,11 @@
         },
         "blindMove": "hard_item",
         "cutFirst": "这道题 4 个选项都很像实验目的，属于盲选硬骨头。先排掉过于狭隘的 A（只看父母怎么训斥）和 C（只看特定年龄看法）。",
-        "whyPick": "在 B 和 D 二选一时，D（父母和孩子之间如何讨论厌恶）覆盖范围最干净、最像心理学观察实验的直接研究对象（本题能排成 B/D 二选一就算赢）。"
+        "whyPick": "在 B 和 D 二选一时，D（父母和孩子之间如何讨论厌恶）覆盖范围最干净、最像心理学观察实验的直接研究对象（本题能排成 B/D 二选一就算赢）。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G04_Q50",
@@ -1219,7 +1624,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "either understood at a later age or is only used metaphorically, if at all, in children as old as eight years ↔ It is a notion hardly comprehensible to children…",
-            "blindTag": "克制严谨表述 ✓"
+            "blindTag": "克制严谨表述 ✓",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "children"
+            ]
           },
           {
             "label": "B",
@@ -1228,7 +1637,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It rarely exists in children younger than eight.把only used metaphorically, if at all中的使用方式篡改为存在频率，且younger than eight与原文as old as eight不一致。",
-            "blindTag": "精确年龄线易错"
+            "blindTag": "精确年龄线易错",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "exists",
+              "children",
+              "eight"
+            ]
           },
           {
             "label": "C",
@@ -1237,7 +1652,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 It is a term most parents use when talking to children.与do talk about disgust, but mainly about physical disgust and not so much about moral dis…",
-            "blindTag": "偏绝对(most)"
+            "blindTag": "偏绝对(most)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "parents",
+              "children"
+            ]
           },
           {
             "label": "D",
@@ -1246,7 +1666,13 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It exists in adults with a strong sense of justice.虽然提到Some researchers suggest moral disgust exists in adults.，但\"with a strong sense of justice\"是原文没有…",
-            "blindTag": "范围偏窄"
+            "blindTag": "范围偏窄",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "exists",
+              "adults",
+              "sense"
+            ]
           }
         ],
         "answer": "A",
@@ -1260,7 +1686,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 B（精确划死“8岁以下很少存在”，精确年龄线极易出错）和 C（most parents 多数父母常说，偏绝对）。",
-        "whyPick": "A（对儿童而言很难理解的概念）用词克制严谨（hardly comprehensible），符合发展心理学严谨表述，选 A。"
+        "whyPick": "A（对儿童而言很难理解的概念）用词克制严谨（hardly comprehensible），符合发展心理学严谨表述，选 A。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -1323,7 +1753,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "can significantly influence your health ↔ It has a considerable impact on our health 预判「行为时机大大影响健康」与 It has a considerable impact on our health 完全吻合，故锁定该项。",
-            "blindTag": "温和主旨腔 ✓"
+            "blindTag": "温和主旨腔 ✓",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "health"
+            ]
           },
           {
             "label": "B",
@@ -1332,7 +1766,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文是「昼夜周期导致行为有节律」，It confines us to a 24-hour day-night cycle 却说「行为时机把我们限制在 24 小时周期里」，把因当成了果，与原文 This cycle is the reason why people rest at night and …",
-            "blindTag": "用词消极怪异"
+            "blindTag": "用词消极怪异",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "hour",
+              "day",
+              "night",
+              "cycle"
+            ]
           },
           {
             "label": "C",
@@ -1341,7 +1782,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 It requires us to follow a particular rhythm 说「行为时机要求我们遵循某节律」，但原文里「遵循节律」的主体是人体功能（all human body functions also follow this daily rhythm），并非由「行为时机…",
-            "blindTag": "偏同义反复"
+            "blindTag": "偏同义反复",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "follow",
+              "rhythm"
+            ]
           },
           {
             "label": "D",
@@ -1350,7 +1796,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "It holds the key to all human body functions 称行为时机「掌握着人体所有功能的关键」，原文只说人体功能遵循节律、行为时机影响健康，从未说时机决定一切功能，all 与 holds the key 属夸大。",
-            "blindTag": "满话(all functions)"
+            "blindTag": "满话(all functions)",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "all",
+              "human",
+              "body",
+              "functions"
+            ]
           }
         ],
         "answer": "A",
@@ -1364,7 +1817,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 D（all human body functions 所有人体机能的关键，all 满话炮灰！）和 B（把我们“限制”在24小时，语气怪异）。",
-        "whyPick": "A（has a considerable impact on our health 对健康有相当大的影响）温和、准确、主旨感极强，选 A。"
+        "whyPick": "A（has a considerable impact on our health 对健康有相当大的影响）温和、准确、主旨感极强，选 A。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G29_Q47",
@@ -1378,7 +1835,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 They can modify the effects of medicines in different ways 说「蛋白质改变药物的效果」，但原文是药物去作用（modify）蛋白质（the specific proteins a drug is designed to modify…",
-            "blindTag": "过于笼统"
+            "blindTag": "过于笼统",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "modify",
+              "effects",
+              "medicines",
+              "different"
+            ]
           },
           {
             "label": "B",
@@ -1387,7 +1851,15 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 They can reduce unwanted side effects of certain medicines 把「减少副作用」说成蛋白质的能力，可原文里减副作用的是「按特定时间服药」这一做法（taking medicines at specific times could help…",
-            "blindTag": "偏理想化"
+            "blindTag": "偏理想化",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "reduce",
+              "unwanted",
+              "side",
+              "effects",
+              "medicines"
+            ]
           },
           {
             "label": "C",
@@ -1396,7 +1868,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "can react differently to the medicine over the course of a 24-hour time period ↔ Their reaction to medicines changes during the day-night cycle 预判「蛋白质对药反应随时段变化」…",
-            "blindTag": "明确昼夜机制 ✓"
+            "blindTag": "明确昼夜机制 ✓",
+            "overlapRatio": 71,
+            "matchedWords": [
+              "medicines",
+              "during",
+              "day",
+              "night",
+              "cycle"
+            ]
           },
           {
             "label": "D",
@@ -1405,7 +1885,13 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Their design determines how differently they react to medicines 称「蛋白质的设计决定其反应差异」，原文从未谈蛋白质有何 design，更没说设计决定反应，纯属臆造。",
-            "blindTag": "措辞生硬"
+            "blindTag": "措辞生硬",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "differently",
+              "react",
+              "medicines"
+            ]
           }
         ],
         "answer": "C",
@@ -1419,7 +1905,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 B（减少药物副作用，太理想化）和 D（蛋白质的“设计”，措辞生硬别扭）。",
-        "whyPick": "A（以不同方式改变药效）太笼统，C（对药物的反应在昼夜周期中会变化）给出了明确的时间机制，信息量最具体完整，选 C。"
+        "whyPick": "A（以不同方式改变药效）太笼统，C（对药物的反应在昼夜周期中会变化）给出了明确的时间机制，信息量最具体完整，选 C。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G29_Q48",
@@ -1433,7 +1923,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "they rarely consider the best time to take it ↔ They give little thought to the time of taking it for maximum effect 预判「医生很少考虑最佳服药时间」与 They give little thought …",
-            "blindTag": "科普文标准痛点铺垫 ✓"
+            "blindTag": "科普文标准痛点铺垫 ✓",
+            "overlapRatio": 29,
+            "matchedWords": [
+              "time",
+              "taking"
+            ]
           },
           {
             "label": "B",
@@ -1442,7 +1937,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They rarely consider which medicine works better for which patient 把疏忽的对象换成「哪种药对哪个病人更好」，而原文疏忽的是服药「时间」，话题被悄悄换掉。",
-            "blindTag": "严重反常识"
+            "blindTag": "严重反常识",
+            "overlapRatio": 57,
+            "matchedWords": [
+              "rarely",
+              "consider",
+              "medicine",
+              "better"
+            ]
           },
           {
             "label": "C",
@@ -1451,7 +1953,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They tell patients its possible side effects during a period of 24 hours 说医生告知 24 小时内的副作用，原文讲的是药物未被研究其昼夜差异（most drugs have not been studied for possib…",
-            "blindTag": "蹭24小时关键词"
+            "blindTag": "蹭24小时关键词",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "patients",
+              "possible",
+              "side",
+              "effects",
+              "during"
+            ]
           },
           {
             "label": "D",
@@ -1460,7 +1970,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They tell patients to comply with the directions of drug manufacturers 说让病人遵从药厂说明，但原文 compliance 指病人遵从医嘱按时服药（patients are directed to take most drugs …",
-            "blindTag": "偏平淡废话"
+            "blindTag": "偏平淡废话",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "patients",
+              "drug"
+            ]
           }
         ],
         "answer": "A",
@@ -1474,7 +1989,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 B（医生很少考虑哪种药对病人更有效，严重反常识！）和 D（让病人听药厂的，太水）。",
-        "whyPick": "既然科普文专门写“服药时间很重要”，那现状铺垫必然是“医生开药时很少考虑最佳服药时间（A：give little thought to the time）”，选 A。"
+        "whyPick": "既然科普文专门写“服药时间很重要”，那现状铺垫必然是“医生开药时很少考虑最佳服药时间（A：give little thought to the time）”，选 A。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G29_Q49",
@@ -1488,7 +2007,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "To discourage them from making complaints 说目的是「阻止病人投诉」，原文目的只有 ensure compliance，从未提 complaints，凭空捏造。",
-            "blindTag": "荒谬反常识"
+            "blindTag": "荒谬反常识",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "B",
@@ -1497,7 +2018,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "to ensure compliance ↔ To ensure they take the drugs as instructed 预判「为确保病人按医嘱服药」与 To ensure they take the drugs as instructed 同义，锁定该项。",
-            "blindTag": "唯一合情合理项 ✓"
+            "blindTag": "唯一合情合理项 ✓",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "ensure",
+              "take",
+              "drugs"
+            ]
           },
           {
             "label": "C",
@@ -1506,7 +2033,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 To comply with new research findings strictly 说目的是严格遵循新研究成果，但原文恰恰指出多数药未做昼夜研究（most drugs have not been studied），医生让早晚服药并非依据研究，方向相反。",
-            "blindTag": "满话(strictly)"
+            "blindTag": "满话(strictly)",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "research"
+            ]
           },
           {
             "label": "D",
@@ -1515,7 +2046,11 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 To guarantee the maximum effect of the drugs 说目的是保证药效最大，但全文论点正是医生没考虑增效时机（they rarely consider the best time to take it），早晚服药并非为了药效最大化，正好相反。",
-            "blindTag": "满话(guarantee)"
+            "blindTag": "满话(guarantee)",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "drugs"
+            ]
           }
         ],
         "answer": "B",
@@ -1529,7 +2064,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 A（阻止病人投诉，荒谬！）、C（strictly 严格遵守，太死板）和 D（guarantee 保证最大药效，超级满话！）。",
-        "whyPick": "三项全被常识与满话秒杀，只剩 B（确保病人按医嘱服药——早晚吃最不容易忘），3 秒锁死 B！"
+        "whyPick": "三项全被常识与满话秒杀，只剩 B（确保病人按医嘱服药——早晚吃最不容易忘），3 秒锁死 B！",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G29_Q50",
@@ -1543,7 +2082,15 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Considering drug-taking timing when prescribing drugs for patients 是第三段对医生开药的观点延伸，而题干问的是 near the end 的建议；末段真正的呼吁是「做更多研究」，而非这条局部主张。",
-            "blindTag": "偏直接下结论(二选一)"
+            "blindTag": "偏直接下结论(二选一)",
+            "overlapRatio": 71,
+            "matchedWords": [
+              "drug",
+              "taking",
+              "timing",
+              "drugs",
+              "patients"
+            ]
           },
           {
             "label": "B",
@@ -1552,7 +2099,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "Making treatments less complex by taking drug timing into account 称考虑服药时机可让治疗「不那么复杂」，原文末段只说能让治疗更有效、惠及更多人（could help make treatments more effective and…",
-            "blindTag": "逻辑牵强"
+            "blindTag": "逻辑牵强",
+            "overlapRatio": 62,
+            "matchedWords": [
+              "treatments",
+              "taking",
+              "drug",
+              "timing",
+              "account"
+            ]
           },
           {
             "label": "C",
@@ -1561,7 +2116,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "More research is needed to determine the best times to administer treatments for different diseases ↔ Conducting more studies to find out the best timing for tr…",
-            "blindTag": "医学科普标准结尾 ✓"
+            "blindTag": "医学科普标准结尾 ✓",
+            "overlapRatio": 44,
+            "matchedWords": [
+              "best",
+              "timing",
+              "different",
+              "diseases"
+            ]
           },
           {
             "label": "D",
@@ -1570,7 +2132,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Finding out the most effective drugs for treating diseases through further research 说要研究「最有效的药物」，可末段研究的目标是「最佳给药时间」（the best times to administer treatm…",
-            "blindTag": "丢了时间主题"
+            "blindTag": "丢了时间主题",
+            "overlapRatio": 44,
+            "matchedWords": [
+              "effective",
+              "drugs",
+              "diseases",
+              "research"
+            ]
           }
         ],
         "answer": "C",
@@ -1584,7 +2153,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 D（寻找最有效药物，偏离“时间”主题）和 B（让治疗更简单，逻辑不通）。",
-        "whyPick": "医学科普文结尾的“万能标准落点”：呼吁开展更多研究以确定不同疾病的最佳服药时间（C：Conducting more studies to find out the best timing），稳健不冒进！"
+        "whyPick": "医学科普文结尾的“万能标准落点”：呼吁开展更多研究以确定不同疾病的最佳服药时间（C：Conducting more studies to find out the best timing），稳健不冒进！",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -1646,7 +2219,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "A 项的 flight is delayed because of bad weather 直接盗用了录音 Bad weather and flight delays 的原词，但这只是 But 之前罗列的众多次要原因之一，不是 number-one，听到 bad weather 就选正中陷阱。",
-            "blindTag": "因果无关"
+            "blindTag": "因果无关",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "owner",
+              "flight",
+              "delayed",
+              "bad",
+              "weather"
+            ]
           },
           {
             "label": "B",
@@ -1655,7 +2236,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "直击无法找回的根因 ✓"
+            "blindTag": "直击无法找回的根因 ✓",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "airlines",
+              "owner",
+              "without",
+              "tag"
+            ]
           },
           {
             "label": "C",
@@ -1664,7 +2252,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "C 项 correctly coded its destination tag 对应录音里的 miscoded destination tags，原词照搬，但它同样属于 But 之前的次要原因罗列，并非 number-one，是和 A 同类的原词陷阱。",
-            "blindTag": "次要环节干扰(二选一)"
+            "blindTag": "次要环节干扰(二选一)",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "airline",
+              "coded",
+              "destination",
+              "tag"
+            ]
           },
           {
             "label": "D",
@@ -1673,7 +2268,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "D 项 forgot to pick it up from the baggage claim 来自录音 some people simply forgetting to pick up one of their bags，又是罗列区原词，属次要原因，不符合 number-one，依旧是原词陷阱。",
-            "blindTag": "偏个人疏忽"
+            "blindTag": "偏个人疏忽",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "owner",
+              "pick",
+              "baggage",
+              "claim"
+            ]
           }
         ],
         "answer": "B",
@@ -1690,7 +2292,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A（天气延误顶多晚点，不会让行李彻底失踪）和 D（自己忘了拿不是头号原因）。",
-        "whyPick": "B（没有 ID 标签航空公司找不到失主）比 C（员工编错码）解释力更彻底——编错码还能运回来，没标签才是彻底找不回的根本原因，选 B。"
+        "whyPick": "B（没有 ID 标签航空公司找不到失主）比 C（员工编错码）解释力更彻底——编错码还能运回来，没标签才是彻底找不回的根本原因，选 B。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（听力第1题）：扫一眼同屏 Q17 A 项「标签可能在传送带上被扯掉（torn off）」，立刻和本题 B「没有 ID 标签找不到主人」首尾咬合，直接锁死 B！"
       },
       {
         "id": "G22_Q17",
@@ -1704,7 +2310,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "最典型物理故障 ✓"
+            "blindTag": "最典型物理故障 ✓",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "tag",
+              "torn",
+              "off",
+              "conveyor",
+              "belt"
+            ]
           },
           {
             "label": "B",
@@ -1713,7 +2327,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "B 项 stuck in the sorting machine 盗用了录音 sorting machines that route baggage to the appropriate gate 里的 sorting machine 一词，但录音说分拣机是\"把行李送到正确登机口\"，根本没说标签会卡…",
-            "blindTag": "相近故障(二选一)"
+            "blindTag": "相近故障(二选一)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "tag",
+              "sorting"
+            ]
           },
           {
             "label": "C",
@@ -1722,7 +2341,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 C 项 sent to a wrong destination 让人联想到第一段 miscoded destination tags，但那是讲\"丢失原因\"、且不在 Even so 转折后；本题问的是即便技术先进仍会发生的事，录音对应的是标签被扯掉，不是送错地，属张冠李戴。",
-            "blindTag": "过于笼统"
+            "blindTag": "过于笼统",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "destination"
+            ]
           },
           {
             "label": "D",
@@ -1731,7 +2354,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "D 项 picked up by someone else 在第二段 Even so 这句里根本没出现，录音说的是标签被扯掉、行李变得无名，没说被别人取走，属未提及。",
-            "blindTag": "与分拣系统无关"
+            "blindTag": "与分拣系统无关",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "A",
@@ -1745,7 +2370,11 @@
         },
         "blindMove": "hard_item",
         "cutFirst": "先砍 D（被别人拿走，和机械化分拣系统无关）和 C（送错目的地，过于笼统）。",
-        "whyPick": "在 A（标签在传送带上被扯掉）和 B（标签卡在分拣机里）二选一时，传送带刮掉/扯掉标签是机场行李丢失最经典的物理场景（本题能排成 A/B 二选一就算赢）。"
+        "whyPick": "在 A（标签在传送带上被扯掉）和 B（标签卡在分拣机里）二选一时，传送带刮掉/扯掉标签是机场行李丢失最经典的物理场景（本题能排成 A/B 二选一就算赢）。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G22_Q18",
@@ -1759,7 +2388,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "A 项 Purchase irretrievably lost things at auction 盗用了第四段 sold at auction 与 irretrievably lost 的原词，但那是在讲无主行李最终的处置去向，不是讲者给\"我们\"的忠告，属答非所问的原词陷阱。",
-            "blindTag": "荒唐凑数"
+            "blindTag": "荒唐凑数",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "irretrievably",
+              "lost",
+              "auction"
+            ]
           },
           {
             "label": "B",
@@ -1768,7 +2403,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 B 项 Contact the airport staff to find our missing bag 与结尾 so an agent can contact you 方向相反：录音说\"留下电话以便客服能联系你\"，B 却说\"我们去联系工作人员找包\"，主被动颠倒，属与原文相反/张冠李戴…",
-            "blindTag": "事后常规操作"
+            "blindTag": "事后常规操作",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "contact",
+              "airport",
+              "missing",
+              "bag"
+            ]
           },
           {
             "label": "C",
@@ -1777,7 +2419,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "C 项 Get the airline agent's phone number before boarding 盗用了结尾 along with your phone number 的 phone number，但录音说的是\"把你自己的电话写在行李上\"，不是\"登机前去拿客服电话\"，偷换了 phon…",
-            "blindTag": "不切实际"
+            "blindTag": "不切实际",
+            "overlapRatio": 57,
+            "matchedWords": [
+              "airline",
+              "agent",
+              "phone",
+              "number"
+            ]
           },
           {
             "label": "D",
@@ -1786,7 +2435,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "最实用常识建议 ✓"
+            "blindTag": "最实用常识建议 ✓",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "checked",
+              "baggage"
+            ]
           }
         ],
         "answer": "D",
@@ -1800,7 +2454,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 A（去拍卖会买丢失的行李，荒唐！）和 C（登机前要客服电话，不切实际）。",
-        "whyPick": "讲完托运行李可能彻底丢失后，给乘客最实用、最符合常识的结尾建议就是“别把贵重物品放托运行李里（D：Avoid packing valuable items）”，3 秒秒选 D！"
+        "whyPick": "讲完托运行李可能彻底丢失后，给乘客最实用、最符合常识的结尾建议就是“别把贵重物品放托运行李里（D：Avoid packing valuable items）”，3 秒秒选 D！",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -1862,7 +2520,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音从未出现 breakdown；P1 只说 the worse you're making things for yourself，指“让自己情况更糟”，并非 suffer a breakdown soon。",
-            "blindTag": "极端夸大(soon)"
+            "blindTag": "极端夸大(soon)",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "soon"
+            ]
           },
           {
             "label": "B",
@@ -1871,7 +2533,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "演讲金句感 ✓"
+            "blindTag": "演讲金句感 ✓",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "joy"
+            ]
           },
           {
             "label": "C",
@@ -1880,7 +2546,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音说 increase your risk of mortality due to heart disease 与 killing yourself，风险对象是自己；选项加入 family，把原句中的 risk 曲解为“自己和家人”。",
-            "blindTag": "泛泛而谈"
+            "blindTag": "泛泛而谈",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "family",
+              "risk"
+            ]
           },
           {
             "label": "D",
@@ -1889,7 +2560,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音 the worse you're making things for yourself 说的是“让自己情况更糟”，选项把对象改为 people around them，制造了“影响周围人”的错觉。",
-            "blindTag": "偏离个人主题"
+            "blindTag": "偏离个人主题",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "make",
+              "things",
+              "worse"
+            ]
           }
         ],
         "answer": "B",
@@ -1903,7 +2580,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 A（suffer a breakdown soon 马上崩溃，语气太极端）和 D（对周围人更糟，偏题）。",
-        "whyPick": "B（losing both joy and life 既失快乐又折寿）凝练对称，像演讲者用来警醒观众的金句；C 偏笼统。"
+        "whyPick": "B（losing both joy and life 既失快乐又折寿）凝练对称，像演讲者用来警醒观众的金句；C 偏笼统。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": null
       },
       {
         "id": "G18_Q20",
@@ -1917,7 +2598,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "录音 If you have 14 days of paid leave, that's almost three separate 8-day vacations... 只是假设举例，并非建议“每年必须休14天”。",
-            "blindTag": "死板数字凑数"
+            "blindTag": "死板数字凑数",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "days",
+              "vacation",
+              "every",
+              "year"
+            ]
           },
           {
             "label": "B",
@@ -1926,7 +2614,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音说如果只有14天带薪假“几乎可以分成三次8天假期”，这是基于假设的算法，不是研究对所有人的统一建议。",
-            "blindTag": "死板次数凑数"
+            "blindTag": "死板次数凑数",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "aim",
+              "three",
+              "separate",
+              "vacations"
+            ]
           },
           {
             "label": "C",
@@ -1935,7 +2630,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "反直觉+均衡策略 ✓"
+            "blindTag": "反直觉+均衡策略 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "space",
+              "out",
+              "vacations",
+              "evenly",
+              "instead"
+            ]
           },
           {
             "label": "D",
@@ -1944,7 +2647,15 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 录音 instead of using up all of your days at once 明确否定一次性休完，且 As tempting as it might be to use all your days to take one long summer break 也指出这是 …",
-            "blindTag": "传统做法陪跑项"
+            "blindTag": "传统做法陪跑项",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "use",
+              "all",
+              "days",
+              "off",
+              "long"
+            ]
           }
         ],
         "answer": "C",
@@ -1961,7 +2672,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A（每年正好 14 天）和 B（每年正好 3 次）——科学研究建议极少把数字卡这么死！",
-        "whyPick": "剩下 C（把假期均匀分散，而非休一次长假）和 D（攒成一次大长假）正反对立：心理学科普文章几乎总是反直觉地推荐“化整为零、分散多次（C）”，选 C。"
+        "whyPick": "剩下 C（把假期均匀分散，而非休一次长假）和 D（攒成一次大长假）正反对立：心理学科普文章几乎总是反直觉地推荐“化整为零、分散多次（C）”，选 C。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G18_Q21",
@@ -1975,7 +2690,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音讨论的是期待、快乐、despair，从未提到工作效率，属于无中生有。",
-            "blindTag": "偏职场功利(二选一)"
+            "blindTag": "偏职场功利(二选一)",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "vacations",
+              "year",
+              "work"
+            ]
           },
           {
             "label": "B",
@@ -1984,7 +2705,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "录音说如果一年只休一次长假，兴奋感太远才会 lead to feelings of despair；选项把“减少绝望”说成是期待更多休假的好处，但原文只用它衬托多次休假的好处，且对象也有偏差。",
-            "blindTag": "情绪词过重(despair)"
+            "blindTag": "情绪词过重(despair)",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "vacations",
+              "feelings",
+              "despair",
+              "work"
+            ]
           },
           {
             "label": "C",
@@ -1993,7 +2721,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "录音未说“超过三次”能延长兴奋；P4 的 three separate vacations 只是 14 天假期的算法举例，P5 的 excitement builds much more slowly 是批评一年一次，不是支持三次以上。",
-            "blindTag": "死板数字凑数"
+            "blindTag": "死板数字凑数",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "taking",
+              "three",
+              "vacations",
+              "excitement"
+            ]
           },
           {
             "label": "D",
@@ -2002,7 +2737,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "休假科普核心落点 ✓"
+            "blindTag": "休假科普核心落点 ✓",
+            "overlapRatio": 71,
+            "matchedWords": [
+              "planning",
+              "multiple",
+              "breaks",
+              "throughout",
+              "year"
+            ]
           }
         ],
         "answer": "D",
@@ -2016,7 +2759,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 B（减少工作绝望感 despair，情绪词太重！）和 C（每年超过 3 次，死板数字）。",
-        "whyPick": "在 A（提升工作效率）和 D（全年规划多次短休能增加幸福感）二选一时，休假类科普的核心落脚点通常是个人幸福感（happiness），选 D。"
+        "whyPick": "在 A（提升工作效率）和 D（全年规划多次短休能增加幸福感）二选一时，休假类科普的核心落脚点通常是个人幸福感（happiness），选 D。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -2077,7 +2824,12 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Eliminating all the old habits at once 盗用了 return to our old habits 里的 old habits，但原文说的是“回到旧习惯”，不是“一次性根除旧习惯”，且 at once 原文未提。",
-            "blindTag": "满话(all at once)"
+            "blindTag": "满话(all at once)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "old",
+              "habits"
+            ]
           },
           {
             "label": "B",
@@ -2086,7 +2838,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "精准切中习惯痛点 ✓"
+            "blindTag": "精准切中习惯痛点 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "making",
+              "permanent",
+              "lifestyle",
+              "change"
+            ]
           },
           {
             "label": "C",
@@ -2095,7 +2854,12 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Realizing all the life goals one has set 把 working hard on our goals 和 the goals I find desirable 改成“实现所有既定目标”，但原文只说“努力追求目标”，并未说实现所有目标，all 也过于绝对。",
-            "blindTag": "满话(all goals)"
+            "blindTag": "满话(all goals)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "life",
+              "goals"
+            ]
           },
           {
             "label": "D",
@@ -2104,7 +2868,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 Improving multiple areas of one's life 在 multiple areas of life they would like to improve 中确实出现，但那是 speaker 列举的“人们想改善的方面”，不是题干问的“really difficul…",
-            "blindTag": "偏泛泛而谈"
+            "blindTag": "偏泛泛而谈",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "multiple",
+              "areas",
+              "life"
+            ]
           }
         ],
         "answer": "B",
@@ -2118,7 +2888,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 A（all the old habits at once 一次性改掉所有旧习惯）和 C（all the life goals 实现所有人生目标）——两个 all 都是极端满话！",
-        "whyPick": "在 B 和 D 二选一时，B（做出持久的生活方式改变 Making a permanent lifestyle change）最聚焦“习惯养成”核心痛点，选 B。"
+        "whyPick": "在 B 和 D 二选一时，B（做出持久的生活方式改变 Making a permanent lifestyle change）最聚焦“习惯养成”核心痛点，选 B。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（扫后题反推）",
+        "positionTip": "98.6% 顺序出题！单看第 1 题常缺语境，先扫后面几题选项拼出主题（实测从 55.6% → 83.3%，0 翻车）。",
+        "positionRescue": null
       },
       {
         "id": "G14_Q17",
@@ -2132,7 +2906,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "精准落脚行为执行 ✓"
+            "blindTag": "精准落脚行为执行 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "likely",
+              "implement",
+              "particular",
+              "behavior"
+            ]
           },
           {
             "label": "B",
@@ -2141,7 +2922,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "more likely to make plans for their future 盗用了 did not make plans for their future behavior 里的 make plans for their future，但原文说对照组“没有”做计划，而实验组是“已经做了计划…",
-            "blindTag": "过于泛泛(做计划)"
+            "blindTag": "过于泛泛(做计划)",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "likely",
+              "make",
+              "plans",
+              "future"
+            ]
           },
           {
             "label": "C",
@@ -2150,7 +2938,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 tended to be committed to a single goal 把 focused on a single goal 从“专注单一目标的人更容易成功”移花接木到“有 implementation intentions 的人”，而题干问的是 implementation in…",
-            "blindTag": "与 D 同义陪跑"
+            "blindTag": "与 D 同义陪跑",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "committed",
+              "single",
+              "goal"
+            ]
           },
           {
             "label": "D",
@@ -2159,7 +2953,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "focus on one thing at a time 来自 focus on one thing at a time，但这是 follow-up research 关于“单一目标”的限制条件，不是 researchers 对 implementation intentions 组的发现。",
-            "blindTag": "与 C 同义陪跑"
+            "blindTag": "与 C 同义陪跑",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "focus",
+              "thing",
+              "time"
+            ]
           }
         ],
         "answer": "A",
@@ -2173,7 +2973,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 C（只忠于单一目标）和 D（一次只专注一件事）——这两项意思几乎重复，互为陪跑项，同时排除！",
-        "whyPick": "A（更可能落实某项具体行为 implement a particular behavior）比 B（为未来做计划）更贴近行为心理学“执行意图”的真实落点，选 A。"
+        "whyPick": "A（更可能落实某项具体行为 implement a particular behavior）比 B（为未来做计划）更贴近行为心理学“执行意图”的真实落点，选 A。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 细节位（守单题3招）",
+        "positionTip": "死守单题 3 招，切忌强行串故事改答案；听音时优先选原词重合最高的项（61.6% 命中）。",
+        "positionRescue": null
       },
       {
         "id": "G14_Q18",
@@ -2187,7 +2991,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 The ability to make the process automatic 来自 the process is more or less mindless and automatic，但那是 after a while / eventually 之后的阶段，不是 begin 阶段…",
-            "blindTag": "违背常识(初期难自动)"
+            "blindTag": "违背常识(初期难自动)",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "make",
+              "process",
+              "automatic"
+            ]
           },
           {
             "label": "B",
@@ -2196,7 +3006,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 A practical timetable for implementation 把 when, where, and how you intend to implement a particular behavior 里的具体计划要素（when/where/how）包装成 timetab…",
-            "blindTag": "偏工具细节"
+            "blindTag": "偏工具细节",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "implementation"
+            ]
           },
           {
             "label": "C",
@@ -2205,7 +3019,14 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "与原文核心句同义对应，语义范围克制且紧扣本题争议轴。",
-            "blindTag": "符合习惯初期常识 ✓"
+            "blindTag": "符合习惯初期常识 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "lot",
+              "conscious",
+              "effort",
+              "remember"
+            ]
           },
           {
             "label": "D",
@@ -2214,7 +3035,9 @@
             "isCorrect": false,
             "tell": "tone_premise_clash",
             "why": "Concentration on the benefits it will provide 中 benefits 一词在录音中未被提及，属于用常识编造的干扰项。",
-            "blindTag": "偏虚浮"
+            "blindTag": "偏虚浮",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "C",
@@ -2228,7 +3051,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 A（刚开始练就能让过程自动化——违背常识，自动化是练很久以后的事！）和 D（只盯着好处，偏虚）。",
-        "whyPick": "习惯养成“刚开始阶段”最符合认知常识的要求就是“需要大量有意识的刻意努力去记住做它（C：A lot of conscious effort）”，选 C。"
+        "whyPick": "习惯养成“刚开始阶段”最符合认知常识的要求就是“需要大量有意识的刻意努力去记住做它（C：A lot of conscious effort）”，选 C。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 结尾位（守单题3招）",
+        "positionTip": "末题单题胜率已高，死守单题 3 招，别被脑补改偏；听音时牢记「视听一致」（没听到的项 93% 错）。",
+        "positionRescue": null
       }
     ],
     "reskinDrill": {
@@ -2294,7 +3121,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文只说 the problem has only gotten worse，未限定问题恶化的地理范围；选项凭空添加 non-G-20 countries。",
-            "blindTag": "范围偏窄"
+            "blindTag": "范围偏窄",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "problem",
+              "countries"
+            ]
           },
           {
             "label": "B",
@@ -2303,7 +3135,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文 countries such as the Bahamas and Cayman Islands 是 tax havens 的举例，选项却把它们说成协议的受害者。",
-            "blindTag": "具体地名细节"
+            "blindTag": "具体地名细节",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "countries",
+              "such",
+              "cayman",
+              "islands"
+            ]
           },
           {
             "label": "C",
@@ -2312,7 +3151,9 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "agreed to crack down on multinational corporations' abusive use of tax havens. This resulted in a plan that aimed to curb practices ↔ the expected outcome the p…",
-            "blindTag": "外刊经典批判腔 ✓"
+            "blindTag": "外刊经典批判腔 ✓",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -2321,7 +3162,12 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 原文 This resulted in a plan 明确说明协议产生了计划，选项却说 failed to result in any long-term plan。",
-            "blindTag": "满话(any plan)"
+            "blindTag": "满话(any plan)",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "result",
+              "plan"
+            ]
           }
         ],
         "answer": "C",
@@ -2335,7 +3181,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "先砍 D（any long-term plan 没产生任何长期计划，any 太满！）和 A（加剧非G20问题，偏具体）。",
-        "whyPick": "外刊政经评论开头写国际协议，90% 都是批判“未能达到预期效果（C：failed to achieve the expected outcome）”，温和又经典，选 C。"
+        "whyPick": "外刊政经评论开头写国际协议，90% 都是批判“未能达到预期效果（C：failed to achieve the expected outcome）”，温和又经典，选 C。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G05_Q52",
@@ -2349,7 +3199,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文只提到全球有效企业税率从 23% 降至 17%，这是单向下降而非 fluctuating（波动），更非利润转移激增的主因。",
-            "blindTag": "泛泛背景"
+            "blindTag": "泛泛背景",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "tax",
+              "rates",
+              "globally"
+            ]
           },
           {
             "label": "B",
@@ -2358,7 +3214,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "U.S. policies that made it easier to shift profits from high-tax countries to tax havens ↔ Lenient policies of the U.S. U.S. policies ↔ policies of the U.S. Len…",
-            "blindTag": "直指政策漏洞 ✓"
+            "blindTag": "直指政策漏洞 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "lenient",
+              "policies"
+            ]
           },
           {
             "label": "C",
@@ -2367,7 +3228,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文 high-tax countries 指税率较高的国家，选项却偷换为 Heavy taxes imposed on them（对企业征收重税），将国家属性错误地套到企业上。",
-            "blindTag": "泛常识诱惑(二选一)"
+            "blindTag": "泛常识诱惑(二选一)",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "taxes"
+            ]
           },
           {
             "label": "D",
@@ -2376,7 +3241,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "原文 growth 的主语是 the tax avoidance industry，选项却改成 their business（跨国企业业务），主体被替换。",
-            "blindTag": "因果偏弱"
+            "blindTag": "因果偏弱",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "growth"
+            ]
           }
         ],
         "answer": "B",
@@ -2390,7 +3259,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 D（业务快速增长——增长不会直接导致避税）和 A（全球税率波动，太泛）。",
-        "whyPick": "在 B（美国宽松政策）和 C（被征收重税）二选一时，外刊分析跨国巨头避税飙升时，具体指向“政策漏洞/宽松监管（B）”比泛泛说“税太重”更有专业深度。"
+        "whyPick": "在 B（美国宽松政策）和 C（被征收重税）二选一时，外刊分析跨国巨头避税飙升时，具体指向“政策漏洞/宽松监管（B）”比泛泛说“税太重”更有专业深度。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G05_Q53",
@@ -2404,7 +3277,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "cutting or scrapping corporate taxes in a very gradual way ↔ Reducing corporate taxes step by step. Reducing corporate taxes step by step. 是 cutting or scrappin…",
-            "blindTag": "具体现实政策动作 ✓"
+            "blindTag": "具体现实政策动作 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "corporate",
+              "taxes"
+            ]
           },
           {
             "label": "B",
@@ -2413,7 +3291,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 原文 governments have relied more heavily on consumption taxes 说明政府更依赖消费税，而非取消消费税。",
-            "blindTag": "废除消费税反常识"
+            "blindTag": "废除消费税反常识",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "scrapping",
+              "consumption",
+              "taxes"
+            ]
           },
           {
             "label": "C",
@@ -2422,7 +3306,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "原文说 cutting or scrapping corporate taxes（削减或取消企业所得税），选项却说 making joint efforts to levy corporate taxes（联合征收企业所得税），方向相反且添加 joint efforts 这一未提及信息。",
-            "blindTag": "过于理想化"
+            "blindTag": "过于理想化",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "corporate",
+              "taxes"
+            ]
           },
           {
             "label": "D",
@@ -2431,7 +3320,15 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "原文 the global effective corporate tax rate has fallen from 23% to 17% 是削减企业所得税后的结果，选项却把它说成政策制定者'正在做的事'本身。",
-            "blindTag": "偏抽象(二选一)"
+            "blindTag": "偏抽象(二选一)",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "global",
+              "effective",
+              "corporate",
+              "tax",
+              "rates"
+            ]
           }
         ],
         "answer": "A",
@@ -2445,7 +3342,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 B（逐步废除消费税，现实中几乎不可能，反常识！）和 C（联合征税，过于理想化）。",
-        "whyPick": "在 A（逐步降低企业税）和 D（调整全球有效税率）二选一时，各国政府为防税收外流，现实中最常见的是“逐步降企业税（A）”，动作具体实在。"
+        "whyPick": "在 A（逐步降低企业税）和 D（调整全球有效税率）二选一时，各国政府为防税收外流，现实中最常见的是“逐步降企业税（A）”，动作具体实在。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G05_Q54",
@@ -2459,7 +3360,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文 P6 提到企业所得税与消费税并存，但从未说二者需要 alignment（协调一致）来终结避税天堂。",
-            "blindTag": "生硬拼凑"
+            "blindTag": "生硬拼凑",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "corporate",
+              "taxes",
+              "consumption"
+            ]
           },
           {
             "label": "B",
@@ -2468,7 +3375,15 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "与原文相反 原文 the root cause of profit-shifting is the incentives involved, such as generous or lenient corporate tax rates in other countries 指出慷慨/宽松税率是问题…",
-            "blindTag": "满话+逻辑反向"
+            "blindTag": "满话+逻辑反向",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "implementation",
+              "generous",
+              "tax",
+              "rates",
+              "countries"
+            ]
           },
           {
             "label": "C",
@@ -2477,7 +3392,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "原文说要 agree on a global minimum corporate tax rate，选项偷换为 agree on the root cause of global profit-shifting，对象完全不同。",
-            "blindTag": "光靠共识无力终结"
+            "blindTag": "光靠共识无力终结",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "root",
+              "cause",
+              "global",
+              "profit",
+              "shifting"
+            ]
           },
           {
             "label": "D",
@@ -2486,7 +3409,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "agree on a global minimum corporate tax rate ↔ The imposition of a global minimum corporate tax rate. the problem of profit-shifting would largely disappear, as…",
-            "blindTag": "国际税收常识标准解 ✓"
+            "blindTag": "国际税收常识标准解 ✓",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "global",
+              "minimum",
+              "corporate",
+              "tax",
+              "rate"
+            ]
           }
         ],
         "answer": "D",
@@ -2500,7 +3431,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 B（在所有国家实施宽松税率——all 满话且逻辑反了，宽松税率只会助长避税！）和 C（光达成共识怎么可能终结避税天堂？）。",
-        "whyPick": "终结避税天堂（tax havens）在现实国际税收里唯一公认的杀手锏就是“全球最低企业税率（D：global minimum corporate tax rate）”，选 D。"
+        "whyPick": "终结避税天堂（tax havens）在现实国际税收里唯一公认的杀手锏就是“全球最低企业税率（D：global minimum corporate tax rate）”，选 D。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G05_Q55",
@@ -2514,7 +3449,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 原文 P6-P7 指出削减企业所得税是过去做法且未解决问题，作者主张的是全球最低税率而非继续减税。",
-            "blindTag": "乐观解决阵营(3v1)"
+            "blindTag": "乐观解决阵营(3v1)",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "countries",
+              "cutting",
+              "tax",
+              "rates"
+            ]
           },
           {
             "label": "B",
@@ -2523,7 +3465,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "原文未提及 governments' awareness of its severity（各国政府对其严重性的认识）会终结该问题。",
-            "blindTag": "乐观解决阵营(3v1)"
+            "blindTag": "乐观解决阵营(3v1)",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "governments"
+            ]
           },
           {
             "label": "C",
@@ -2532,7 +3478,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "原文讨论的是各国政府的政策行动，未提及 worldwide corporate support（全球企业支持）会终结利润转移。",
-            "blindTag": "乐观解决阵营(3v1)"
+            "blindTag": "乐观解决阵营(3v1)",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "cease",
+              "exist",
+              "corporate"
+            ]
           },
           {
             "label": "D",
@@ -2541,7 +3493,9 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "The U.S. has notably not been able to pass this legislation. ↔ because of noncooperation from the U.S. implementing this type of tax reform is necessary in reve…",
-            "blindTag": "唯一现实批判阵营 ✓"
+            "blindTag": "唯一现实批判阵营 ✓",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "D",
@@ -2555,7 +3509,11 @@
         },
         "blindMove": "camp_3v1",
         "cutFirst": "一眼看穿 3 对 1 阵营：A（would be solved 会解决）、B（would end 会终结）、C（would cease to exist 会消失）三项全在押注“问题会消失”！",
-        "whyPick": "超级经典 3 对 1 阵营法：三项都在画乐观大饼，只有 D（would continue because of noncooperation from the U.S.）断言问题会继续，直接 3 秒秒选 D！"
+        "whyPick": "超级经典 3 对 1 阵营法：三项都在画乐观大饼，只有 D（would continue because of noncooperation from the U.S.）断言问题会继续，直接 3 秒秒选 D！",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（阅读末题）：回看前 4 题基调（Q51 协议未达预期、Q52 美国宽松政策），整篇都是现实批判立场；再叠加 3 对 1 阵营（A/B/C 全押问题解决），末题直接锁死 D「因美国不配合而继续」！"
       }
     ],
     "reskinDrill": {
@@ -2619,7 +3577,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "clicked on the cells randomly 说作者随机点，但原文 My \"challenge\" was to click on each cell in the grid that contained a traffic sign. I did so 显示作者是按规则点含交通标志的格…",
-            "blindTag": "行为荒唐"
+            "blindTag": "行为荒唐",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "B",
@@ -2628,7 +3588,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 accepted the challenge readily 说\"欣然接受\"，但原文 I did so, a bit irritated 明示作者是带着不快接受的，二者情绪极性相反。",
-            "blindTag": "正面顺畅阵营"
+            "blindTag": "正面顺畅阵营",
+            "overlapRatio": 67,
+            "matchedWords": [
+              "accepted",
+              "challenge"
+            ]
           },
           {
             "label": "C",
@@ -2637,7 +3602,9 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "completed it confidently 说\"自信地完成\"，但原文从未描写作者的信心，只说他不情愿地照办；自信纯属添加。",
-            "blindTag": "正面顺畅阵营"
+            "blindTag": "正面顺畅阵营",
+            "overlapRatio": 0,
+            "matchedWords": []
           },
           {
             "label": "D",
@@ -2646,7 +3613,9 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "Like a lamb, I complied ↔ submissively 预判要的就是\"顺从地照做\"，He worked on it submissively. 是唯一把这层顺从语气保留下来的选项。",
-            "blindTag": "唯一带批判反思色彩 ✓"
+            "blindTag": "唯一带批判反思色彩 ✓",
+            "overlapRatio": 0,
+            "matchedWords": []
           }
         ],
         "answer": "D",
@@ -2660,7 +3629,11 @@
         },
         "blindMove": "camp_3v1",
         "cutFirst": "先砍 A（随机乱点，行为荒唐）；B（欣然接受）和 C（自信完成）都是正面顺畅情绪。",
-        "whyPick": "唯独 D（顺从地乖乖照做 submissively）带有明显的“被支配/反思”色彩——外刊谈验证码几乎都是批判视角，直接选唯一带反思色彩的 D！"
+        "whyPick": "唯独 D（顺从地乖乖照做 submissively）带有明显的“被支配/反思”色彩——外刊谈验证码几乎都是批判视角，直接选唯一带反思色彩的 D！",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G12_Q52",
@@ -2674,7 +3647,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "答非所问 A machine can respond to the test as well as humans do 是\"机器答得和人一样好\"，但原文讽刺的是\"角色反转\"，不是机器表现优秀。",
-            "blindTag": "平淡无讽刺感"
+            "blindTag": "平淡无讽刺感",
+            "overlapRatio": 80,
+            "matchedWords": [
+              "machine",
+              "respond",
+              "test",
+              "humans"
+            ]
           },
           {
             "label": "B",
@@ -2683,7 +3663,12 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "A machine can outperform humans in object identification 说\"机器在物体识别上胜过人类\"，但原文没做这种性能比较，纯属添加。",
-            "blindTag": "平淡无讽刺感"
+            "blindTag": "平淡无讽刺感",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "machine",
+              "humans"
+            ]
           },
           {
             "label": "C",
@@ -2692,7 +3677,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "The Turing test was conceived, you may recall, as a way of enabling humans to determine whether a machine could respond ↔ A test designed to test machines machi…",
-            "blindTag": "经典主客体反转讽刺 ✓"
+            "blindTag": "经典主客体反转讽刺 ✓",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "test",
+              "designed",
+              "machines",
+              "now",
+              "used"
+            ]
           },
           {
             "label": "D",
@@ -2701,7 +3694,15 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 A test conceived to tell a human from a robot can now do tricks humans can't 说\"测试现在能耍出人耍不出的把戏\"，主体被换成了\"测试\"，但原文是 machines make us do tricks——机器让我们耍…",
-            "blindTag": "措辞别扭"
+            "blindTag": "措辞别扭",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "test",
+              "conceived",
+              "tell",
+              "human",
+              "robot"
+            ]
           }
         ],
         "answer": "C",
@@ -2715,7 +3716,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 A 和 B（都在说机器能力强，完全没有“讽刺 ironic”的反转味）。",
-        "whyPick": "科技评论题问“讽刺之处（ironic）”，最高胜率结构就是“主客体角色倒置”——C（原本用来测试机器的测试，现在被机器用来测试人）满分讽刺结构，秒选 C！"
+        "whyPick": "科技评论题问“讽刺之处（ironic）”，最高胜率结构就是“主客体角色倒置”——C（原本用来测试机器的测试，现在被机器用来测试人）满分讽刺结构，秒选 C！",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G12_Q53",
@@ -2729,7 +3734,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 humans are unwilling to trade convenience for control by smart tech 说人\"不愿\"用便利换控制，但原文 trading convenience to the point where we become a bit like…",
-            "blindTag": "偏离比喻本意"
+            "blindTag": "偏离比喻本意",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "humans",
+              "convenience",
+              "smart",
+              "tech"
+            ]
           },
           {
             "label": "B",
@@ -2738,7 +3750,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "Have we become so subtly conditioned by digital technology that we don't see what's been happening to us? ↔ humans are unaware of the potential danger brought b…",
-            "blindTag": "温水煮青蛙唯一本意 ✓"
+            "blindTag": "温水煮青蛙唯一本意 ✓",
+            "overlapRatio": 38,
+            "matchedWords": [
+              "humans",
+              "smart",
+              "tech"
+            ]
           },
           {
             "label": "C",
@@ -2747,7 +3765,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "To question whether humans are conditioned to accept digital tech 说作者\"质疑\"人是否被驯化，但原文虽用反问，立场是倾向于\"已被驯化\"，并不是中立质疑。",
-            "blindTag": "偏弱"
+            "blindTag": "偏弱",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "question",
+              "whether",
+              "humans",
+              "conditioned",
+              "accept"
+            ]
           },
           {
             "label": "D",
@@ -2756,7 +3782,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "To question whether humans are as vulnerable as the boiling frog 把比喻意图框成\"人是否像青蛙一样脆弱\"，但温水煮青蛙寓意的核心是\"察觉不到\"而非\"脆弱\"，焦点跑偏。",
-            "blindTag": "字面曲解比喻"
+            "blindTag": "字面曲解比喻",
+            "overlapRatio": 83,
+            "matchedWords": [
+              "question",
+              "whether",
+              "humans",
+              "boiling",
+              "frog"
+            ]
           }
         ],
         "answer": "B",
@@ -2770,7 +3804,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "直接用常识秒杀：“温水煮青蛙（boiling frog）”这个比喻全世界都只有一个核心意思——对逐渐逼近的危险浑然不觉！",
-        "whyPick": "B（unaware of the potential danger 对潜在危险毫无察觉）精准对应温水煮青蛙本意，3 秒秒选 B！"
+        "whyPick": "B（unaware of the potential danger 对潜在危险毫无察觉）精准对应温水煮青蛙本意，3 秒秒选 B！",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G12_Q54",
@@ -2784,7 +3822,15 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "a significant proportion of digital tech ↔ A large part of digital tech now sees (and uses) humans as means to ends that are not ours ↔ now making use of humans…",
-            "blindTag": "主客体反转主旨腔 ✓"
+            "blindTag": "主客体反转主旨腔 ✓",
+            "overlapRatio": 45,
+            "matchedWords": [
+              "digital",
+              "tech",
+              "now",
+              "humans",
+              "ends"
+            ]
           },
           {
             "label": "B",
@@ -2793,7 +3839,15 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "Humans are now fast locked in a race against digital tech to control the world 说\"人在与数字技术赛跑争夺世界控制\"，但原文从未把人与技术描绘成赛跑或争控关系。",
-            "blindTag": "科幻夸张"
+            "blindTag": "科幻夸张",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "humans",
+              "now",
+              "digital",
+              "tech",
+              "world"
+            ]
           },
           {
             "label": "C",
@@ -2802,7 +3856,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 Digital tech can serve human needs in ways previously thought impossible 在赞美技术服务人类的能力，但作者 But 之后说的恰是相反——技术正反过来利用人。",
-            "blindTag": "过度吹捧像软文"
+            "blindTag": "过度吹捧像软文",
+            "overlapRatio": 44,
+            "matchedWords": [
+              "digital",
+              "tech",
+              "serve",
+              "human"
+            ]
           },
           {
             "label": "D",
@@ -2811,7 +3872,15 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Digital tech is now doing thinking while humans are doing repetitive work 把人机的工作分工说成\"技术思考、人重复劳动\"，原文虽然提到作者做了 some unpaid labor，但并未把它对立到\"技术负责思考\"的层面。",
-            "blindTag": "偏表面分工"
+            "blindTag": "偏表面分工",
+            "overlapRatio": 62,
+            "matchedWords": [
+              "digital",
+              "tech",
+              "now",
+              "doing",
+              "humans"
+            ]
           }
         ],
         "answer": "A",
@@ -2825,7 +3894,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 B（人机争夺世界控制权，太科幻夸张！）和 C（以前所未有的方式服务人类，像广告软文）。",
-        "whyPick": "科技伦理批判文章的核心视角往往是“主客体反转”——A（大量数字技术正在利用人类达成自身目的）一针见血，选 A。"
+        "whyPick": "科技伦理批判文章的核心视角往往是“主客体反转”——A（大量数字技术正在利用人类达成自身目的）一针见血，选 A。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G12_Q55",
@@ -2839,7 +3912,14 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "答非所问 It is not sensible to expect digital tech to take humans' interest to heart 在评判\"指望技术为人着想是否明智\"，对象是技术；但题干反问的主语是 we——问的是人是否够聪明，主体偏移。",
-            "blindTag": "偏局部"
+            "blindTag": "偏局部",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "digital",
+              "tech",
+              "humans",
+              "heart"
+            ]
           },
           {
             "label": "B",
@@ -2848,7 +3928,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "It is hard to say whether technology or humans will get the upper hand 把作者立场说成\"难说人机谁占上风\"，但原文反问 + 反讽尾句强烈暗示作者倾向悲观，并非中立。",
-            "blindTag": "骑墙无力度"
+            "blindTag": "骑墙无力度",
+            "overlapRatio": 38,
+            "matchedWords": [
+              "whether",
+              "technology",
+              "humans"
+            ]
           },
           {
             "label": "C",
@@ -2857,7 +3943,12 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 We may have to search the web to get the answer to the question 字面理解了 You don't even have to Google it——把\"不用搜也知道\"反向解成\"必须搜才知道\"。",
-            "blindTag": "搞笑凑数项"
+            "blindTag": "搞笑凑数项",
+            "overlapRatio": 40,
+            "matchedWords": [
+              "answer",
+              "question"
+            ]
           },
           {
             "label": "D",
@@ -2866,7 +3957,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "Are we smart enough to jump out before it's too late? ↔ We may not awake in time to the danger digital tech poses to us Have we become so subtly conditioned by …",
-            "blindTag": "经典警世结尾腔 ✓"
+            "blindTag": "经典警世结尾腔 ✓",
+            "overlapRatio": 33,
+            "matchedWords": [
+              "digital",
+              "tech"
+            ]
           }
         ],
         "answer": "D",
@@ -2880,7 +3976,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 C（上网搜索答案，纯属搞笑凑数项！）和 B（很难说谁占上风，骑墙无力度）。",
-        "whyPick": "科技反思文结尾的经典警世收束：提醒人类“可能来不及意识到数字技术带来的危险（D）”，选 D。"
+        "whyPick": "科技反思文结尾的经典警世收束：提醒人类“可能来不及意识到数字技术带来的危险（D）”，选 D。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（阅读末题）：回看前 4 题（Q52 机器反测人类、Q53 温水煮青蛙、Q54 技术利用人类），末题必然首尾呼应警世主旨，锁死 D「可能来不及意识到危险」！"
       }
     ],
     "reskinDrill": {
@@ -2944,7 +4044,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 They can be immediately implemented with great ease. 称变革「轻易立刻落地」，但 Most organizations aspire to deploy significant change programs, only to find…",
-            "blindTag": "满话+反管理常识"
+            "blindTag": "满话+反管理常识",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "immediately"
+            ]
           },
           {
             "label": "B",
@@ -2953,7 +4057,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They are usually led by organization leaders of vision. 把成功变革的关键归到「有远见的领导」上，但定位句 successful change requires more than a vision 恰恰说仅有 vision 不够，关键在 wor…",
-            "blindTag": "老套单一视角"
+            "blindTag": "老套单一视角",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "organization",
+              "leaders",
+              "vision"
+            ]
           },
           {
             "label": "C",
@@ -2962,7 +4072,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "it requires a workforce that not only doesn't resist change, but embraces it ↔ They call for enthusiastic support from the workforce. a workforce ↔ the workforc…",
-            "blindTag": "现代管理核心主旨 ✓"
+            "blindTag": "现代管理核心主旨 ✓",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "workforce"
+            ]
           },
           {
             "label": "D",
@@ -2971,7 +4085,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "强加因果 They often result from simulation learning experiences. 说成功变革「源于」模拟学习，但全文逻辑是 simulation 服务于 change，并非 change 的来源；定位句也未涉及 simulation。",
-            "blindTag": "范围偏窄"
+            "blindTag": "范围偏窄",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "often",
+              "simulation",
+              "learning"
+            ]
           }
         ],
         "answer": "C",
@@ -2985,7 +4105,11 @@
         },
         "blindMove": "kill_extremes",
         "cutFirst": "秒砍 A（immediately implemented with great ease 轻松立刻落地，违背管理常识且太绝对！）。",
-        "whyPick": "组织变革类外刊文章最核心的现代管理观点是“不能只靠领导，需要员工的积极支持（C：enthusiastic support from the workforce）”，比 B（领导有远见）更有思辨度。"
+        "whyPick": "组织变革类外刊文章最核心的现代管理观点是“不能只靠领导，需要员工的积极支持（C：enthusiastic support from the workforce）”，比 B（领导有远见）更有思辨度。",
+        "positionRole": "first",
+        "positionBadge": "第1题 · 开头位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读原文时警惕「原词照搬陷阱」（仅 22.9%），优先找同义替换 + 转折句。",
+        "positionRescue": null
       },
       {
         "id": "G23_Q47",
@@ -2999,7 +4123,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "expose the workforce to what could be ↔ Allow them to see what could possibly be achieved. the workforce ↔ them 预判落在主句动作 expose…to what could be 上，A 用 allow the…",
-            "blindTag": "具体可感激发热情 ✓"
+            "blindTag": "具体可感激发热情 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "allow",
+              "see"
+            ]
           },
           {
             "label": "B",
@@ -3008,7 +4137,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 Help them break free from their old paradigms. 取自定位句后面的 which 从句中的并列动作 enable them to break free from their deep-rooted paradigms，那是 expose 之后的结果…",
-            "blindTag": "与 C 同义陪跑"
+            "blindTag": "与 C 同义陪跑",
+            "overlapRatio": 60,
+            "matchedWords": [
+              "break",
+              "free",
+              "paradigms"
+            ]
           },
           {
             "label": "C",
@@ -3017,7 +4152,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 Encourage them to rethink their thought models. 取自 which 从句中的 rethink their mental models，依然属于 expose 之后的结果，不是题干所问的直接动作。",
-            "blindTag": "与 B 同义陪跑"
+            "blindTag": "与 B 同义陪跑",
+            "overlapRatio": 75,
+            "matchedWords": [
+              "rethink",
+              "thought",
+              "models"
+            ]
           },
           {
             "label": "D",
@@ -3026,7 +4167,11 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 Stimulate them to embrace fresh opportunities. 改写自 embrace the opportunity to learn，仍是 which 结果从句尾部的并列结果之一，不是题干问的 learning leaders 的直接动作。",
-            "blindTag": "偏空洞口号(二选一)"
+            "blindTag": "偏空洞口号(二选一)",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "embrace"
+            ]
           }
         ],
         "answer": "A",
@@ -3040,7 +4185,11 @@
         },
         "blindMove": "hard_item",
         "cutFirst": "这道题 4 个选项全是正面管理鸡汤，属于盲选硬骨头。B（打破旧范式）和 C（反思思维模型）意思高度重叠，先当作同义陪跑互相抵消！",
-        "whyPick": "剩下 A 和 D 二选一时，A（让他们看到未来可能达成的成果）最具体、最能直接激发“热情（passion）”，选 A（本题排成 A/D 二选一就算成功）。"
+        "whyPick": "剩下 A 和 D 二选一时，A（让他们看到未来可能达成的成果）最具体、最能直接激发“热情（passion）”，选 A（本题排成 A/D 二选一就算成功）。",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G23_Q48",
@@ -3054,7 +4203,11 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "they are seldom effective at getting to the behavioral aspects ↔ They are generally incapable of changing workers' behaviors on the job. the behavioral aspects …",
-            "blindTag": "唯一批判配角项(3v1) ✓"
+            "blindTag": "唯一批判配角项(3v1) ✓",
+            "overlapRatio": 17,
+            "matchedWords": [
+              "job"
+            ]
           },
           {
             "label": "B",
@@ -3063,7 +4216,13 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "They are interventions different from simulations in creating stimuli for change. 把三者说成「在制造变革刺激上不同于 simulation 的干预」，原文只把它们与 simulation 在「能不能触及行为」上作对照，…",
-            "blindTag": "正面/中性阵营"
+            "blindTag": "正面/中性阵营",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "simulations",
+              "stimuli",
+              "change"
+            ]
           },
           {
             "label": "C",
@@ -3072,7 +4231,11 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "与原文相反 They aim at transforming the behaviors of the workers in an organization. 称它们「以改变行为为目标」，与原文「在行为层面 seldom effective」的判定方向相反——原文恰是说它们做不到这件事。",
-            "blindTag": "正面阵营(3v1)"
+            "blindTag": "正面阵营(3v1)",
+            "overlapRatio": 20,
+            "matchedWords": [
+              "organization"
+            ]
           },
           {
             "label": "D",
@@ -3081,7 +4244,15 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "张冠李戴 They help managers achieve the full effect of employee development efforts. 让三者「帮助管理者获得员工发展投入的全部成效」，但原文 managers rarely see the full effect of th…",
-            "blindTag": "正面阵营(3v1)"
+            "blindTag": "正面阵营(3v1)",
+            "overlapRatio": 88,
+            "matchedWords": [
+              "managers",
+              "achieve",
+              "full",
+              "effect",
+              "employee"
+            ]
           }
         ],
         "answer": "A",
@@ -3095,7 +4266,11 @@
         },
         "blindMove": "camp_3v1",
         "cutFirst": "一眼看阵营：B、C、D 都在给传统讲座/工作坊说好话（制造刺激/改变行为/达成完整效果），但全篇主角是“模拟培训（simulation）”！",
-        "whyPick": "为了捧主角（模拟培训），配角（传统讲座）必然被当成反面垫脚石——A（普遍无法改变员工在岗位上的实际行为）是唯一批评项（3 对 1），直接秒选 A！"
+        "whyPick": "为了捧主角（模拟培训），配角（传统讲座）必然被当成反面垫脚石——A（普遍无法改变员工在岗位上的实际行为）是唯一批评项（3 对 1），直接秒选 A！",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G23_Q49",
@@ -3109,7 +4284,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "Its capability of saving time by accelerating the immersive learning experience. 把 accelerates time 拎出来当主因，但原文里它只是 simulation 优点的描述之一，不是 is what makes…",
-            "blindTag": "偏离核心优势"
+            "blindTag": "偏离核心优势",
+            "overlapRatio": 57,
+            "matchedWords": [
+              "time",
+              "immersive",
+              "learning",
+              "experience"
+            ]
           },
           {
             "label": "B",
@@ -3118,7 +4300,13 @@
             "isCorrect": false,
             "tell": "symmetry_decoy",
             "why": "Its potential for learners to examine their skills, knowledge and learning process. 取自 skills, processes and knowledge all can be highlighted，但原文是 pro…",
-            "blindTag": "偏泛泛而谈"
+            "blindTag": "偏泛泛而谈",
+            "overlapRatio": 43,
+            "matchedWords": [
+              "skills",
+              "knowledge",
+              "learning"
+            ]
           },
           {
             "label": "C",
@@ -3127,7 +4315,14 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Its capability of providing all participants with a practical learning experience. 用 practical learning experience 模糊概括 simulation，未含 risk-free、reflec…",
-            "blindTag": "平淡+all"
+            "blindTag": "平淡+all",
+            "overlapRatio": 57,
+            "matchedWords": [
+              "all",
+              "participants",
+              "learning",
+              "experience"
+            ]
           },
           {
             "label": "D",
@@ -3136,7 +4331,13 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "The ability to explore, experiment and repeatedly apply new knowledge ↔ Its potential for learners to explore, experiment and practice without any risk. in unli…",
-            "blindTag": "模拟器的唯一核心价值 ✓"
+            "blindTag": "模拟器的唯一核心价值 ✓",
+            "overlapRatio": 43,
+            "matchedWords": [
+              "explore",
+              "experiment",
+              "risk"
+            ]
           }
         ],
         "answer": "D",
@@ -3150,7 +4351,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "先砍 C（providing all participants all 略满且平淡）和 A（省时间不是模拟培训的核心卖点）。",
-        "whyPick": "用常识一秒击穿：为什么核电、航空、外科手术要用模拟器（simulation）？核心价值只有一个——“零风险地探索、试错与练习（D：explore, experiment and practice without any risk）”，选 D！"
+        "whyPick": "用常识一秒击穿：为什么核电、航空、外科手术要用模拟器（simulation）？核心价值只有一个——“零风险地探索、试错与练习（D：explore, experiment and practice without any risk）”，选 D！",
+        "positionRole": "middle",
+        "positionBadge": "中间题 · 正文位（守单题3招）",
+        "positionTip": "死守单题 3 招；扫读时盯紧转折词（30.7% 出题率），防原词拼凑干扰项。",
+        "positionRescue": null
       },
       {
         "id": "G23_Q50",
@@ -3164,7 +4369,12 @@
             "isCorrect": false,
             "tell": "tone_premise_clash",
             "why": "与原文相反 Take the experience as a mere game. 让参与者「把体验当作单纯的游戏」，但 If they don't, they will view the experience as a game, which can be difficult to apply o…",
-            "blindTag": "违背严肃语境"
+            "blindTag": "违背严肃语境",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "experience",
+              "game"
+            ]
           },
           {
             "label": "B",
@@ -3173,7 +4383,12 @@
             "isCorrect": true,
             "tell": "correct",
             "why": "participants should immediately apply the learning from the experience ↔ Apply promptly what they learn to their jobs. to forge a smooth link between learning a…",
-            "blindTag": "职场培训终极目标 ✓"
+            "blindTag": "职场培训终极目标 ✓",
+            "overlapRatio": 50,
+            "matchedWords": [
+              "apply",
+              "learn"
+            ]
           },
           {
             "label": "C",
@@ -3182,7 +4397,14 @@
             "isCorrect": false,
             "tell": "focus_shift",
             "why": "答非所问 Develop a deep level of understanding. 取自 enable individuals and groups to develop a deep level of understanding，那是 simulation 的功效（果），不是参与者「应当做什么…",
-            "blindTag": "偏虚不够落地"
+            "blindTag": "偏虚不够落地",
+            "overlapRatio": 100,
+            "matchedWords": [
+              "develop",
+              "deep",
+              "level",
+              "understanding"
+            ]
           },
           {
             "label": "D",
@@ -3191,7 +4413,11 @@
             "isCorrect": false,
             "tell": "scope_overreach",
             "why": "Strive to connect closely with their leaders. 让参与者「努力与领导紧密联系」，但全文从未要求 participants 去与 leaders 建立紧密联系，原文 forge a link 的对象是 learning 与 doing，不是 particip…",
-            "blindTag": "职场跑题凑数"
+            "blindTag": "职场跑题凑数",
+            "overlapRatio": 25,
+            "matchedWords": [
+              "leaders"
+            ]
           }
         ],
         "answer": "B",
@@ -3208,7 +4434,11 @@
         },
         "blindMove": "main_tone",
         "cutFirst": "秒砍 A（把模拟当成纯粹的游戏，违背严肃培训常识！）和 D（和领导搞好关系，明显跑题）。",
-        "whyPick": "在 B（把所学迅速应用到实际工作）和 C（建立深层理解）二选一时，职场培训追求的终极目标一定是“落地转化到工作（B）”，选 B。"
+        "whyPick": "在 B（把所学迅速应用到实际工作）和 C（建立深层理解）二选一时，职场培训追求的终极目标一定是“落地转化到工作（B）”，选 B。",
+        "positionRole": "last",
+        "positionBadge": "末题 · 立场位（看前4题定调）",
+        "positionTip": "阅读末题常考全文总结/作者态度，回看前 4 题选项定全篇基调（实测从 50.0% → 83.3%，0 翻车）。",
+        "positionRescue": "位置法则（阅读末题）：回看 Q48 痛点（传统培训“无法改变员工在岗位上的行为 on the job”），末题问如何获益最大，直接锁死 B「迅速应用到实际岗位工作（to their jobs）」！"
       }
     ],
     "reskinDrill": {
