@@ -11,7 +11,7 @@ import {
   Square,
   Keyboard,
 } from 'lucide-react';
-import { BLIND_MOVES, BENCHMARKS } from '../constants/moves';
+import { BLIND_MOVES, BENCHMARKS, SINGLE_DRAFT_MOVES, evaluateStrategyMatch } from '../constants/moves';
 import { recordAttempt } from '../utils/storage';
 import { isTtsSupported, speakParagraphs, stopSpeech } from '../utils/tts';
 
@@ -67,6 +67,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
 
   const [idx, setIdx] = useState(0);
   const [flagged, setFlagged] = useState({});
+  const [draftMove, setDraftMove] = useState(null);
   const [showZh, setShowZh] = useState(false);
   const [showEvidence, setShowEvidence] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState(-1);
@@ -81,6 +82,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
     setSpeakingIdx(-1);
     setIdx(0);
     setFlagged({});
+    setDraftMove(null);
     setShowEvidence(false);
     setPicked(null);
     setHistory([]);
@@ -118,6 +120,7 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
     setIdx((i) => i + 1);
     setPicked(null);
     setFlagged({});
+    setDraftMove(null);
     setShowEvidence(false);
   }, [idx, pool.length]);
 
@@ -232,20 +235,23 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
 
         {mode === 'move' && (
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-            {Object.values(BLIND_MOVES).map((m) => (
-              <button
-                key={m.id}
-                className="btn btn-sm"
-                onClick={() => setMoveFilter(m.id)}
-                style={
-                  moveFilter === m.id
-                    ? { background: m.bg, borderColor: m.border, color: m.color, fontWeight: 700 }
-                    : {}
-                }
-              >
-                {m.name}
-              </button>
-            ))}
+            {SINGLE_DRAFT_MOVES.map((mid) => {
+              const m = BLIND_MOVES[mid];
+              return (
+                <button
+                  key={m.id}
+                  className="btn btn-sm"
+                  onClick={() => setMoveFilter(m.id)}
+                  style={
+                    moveFilter === m.id
+                      ? { background: m.bg, borderColor: m.border, color: m.color, fontWeight: 700 }
+                      : {}
+                  }
+                >
+                  {m.name}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -350,9 +356,62 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
             );
           })}
 
-          {picked && moveInfo && (
+          {!picked && (
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12.5, color: 'var(--ink-muted)', fontWeight: 600 }}>
+                思维草稿（你打算用哪招解这题？）：
+              </span>
+              {SINGLE_DRAFT_MOVES.map((mid) => {
+                const m = BLIND_MOVES[mid];
+                const active = draftMove === mid;
+                return (
+                  <button
+                    key={mid}
+                    className="btn btn-sm"
+                    onClick={() => setDraftMove((prev) => (prev === mid ? null : mid))}
+                    style={
+                      active
+                        ? { background: m.bg, borderColor: m.border, color: m.color, fontWeight: 700 }
+                        : {}
+                    }
+                  >
+                    {m.short}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {picked && moveInfo && (() => {
+            const matchRes = evaluateStrategyMatch(draftMove, [item.blindMove], picked === item.answer);
+            return (
             <div style={{ marginTop: 14 }}>
               <div className={`blind-feedback ${picked === item.answer ? 'hit' : 'miss'}`}>
+                {matchRes && (
+                  <div
+                    style={{
+                      padding: '7px 10px',
+                      borderRadius: 8,
+                      marginBottom: 8,
+                      fontSize: 13,
+                      fontWeight: 600,
+                      background:
+                        matchRes.tone === 'hit'
+                          ? '#d1fae5'
+                          : matchRes.tone === 'warn'
+                          ? '#fef3c7'
+                          : '#ffe4e6',
+                      color:
+                        matchRes.tone === 'hit'
+                          ? '#065f46'
+                          : matchRes.tone === 'warn'
+                          ? '#92400e'
+                          : '#9f1239',
+                    }}
+                  >
+                    {matchRes.text}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                   <strong style={{ fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     {picked === item.answer ? (
@@ -409,7 +468,8 @@ export default function BlindArena({ passages, mistakesMap = {}, onStatsChange }
                 )}
               </div>
             </div>
-          )}
+            );
+          })()}
         </div>
       )}
     </div>

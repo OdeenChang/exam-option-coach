@@ -11,7 +11,7 @@ import {
   BookOpen,
   Compass,
 } from 'lucide-react';
-import { BLIND_MOVES, BENCHMARKS } from '../constants/moves';
+import { BLIND_MOVES, BENCHMARKS, PASSAGE_DRAFT_MOVES, evaluateStrategyMatch } from '../constants/moves';
 import { recordAttempt } from '../utils/storage';
 import { isTtsSupported, speakParagraphs, stopSpeech } from '../utils/tts';
 
@@ -36,6 +36,7 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
   const [sectionFilter, setSectionFilter] = useState('ALL');
 
   const [picks, setPicks] = useState({});
+  const [draftMoves, setDraftMoves] = useState({});
   const [flagged, setFlagged] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [showZh, setShowZh] = useState(false);
@@ -64,6 +65,7 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
     setSpeakingIdx(-1);
     setSelectedId(id);
     setPicks({});
+    setDraftMoves({});
     setFlagged({});
     setSubmitted(false);
     setShowSource(false);
@@ -390,16 +392,82 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
               );
             })}
 
-            {submitted && (
+            {!submitted && (
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 12.5, color: 'var(--ink-muted)', fontWeight: 600 }}>
+                  思维草稿（你认为这题用哪招？）：
+                </span>
+                {PASSAGE_DRAFT_MOVES.map((mid) => {
+                  const m = BLIND_MOVES[mid];
+                  const active = draftMoves[q.id] === mid;
+                  return (
+                    <button
+                      key={mid}
+                      className="btn btn-sm"
+                      onClick={() =>
+                        setDraftMoves((prev) => ({
+                          ...prev,
+                          [q.id]: prev[q.id] === mid ? undefined : mid,
+                        }))
+                      }
+                      style={
+                        active
+                          ? { background: m.bg, borderColor: m.border, color: m.color, fontWeight: 700 }
+                          : {}
+                      }
+                    >
+                      {m.short}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {submitted && (() => {
+              const validMoves = q.positionRescue ? ['position_rule', q.blindMove] : [q.blindMove];
+              const matchRes = evaluateStrategyMatch(draftMoves[q.id], validMoves, picked === q.answer);
+              return (
               <div className={`blind-feedback ${picked === q.answer ? 'hit' : 'miss'}`} style={{ marginTop: 10 }}>
+                {matchRes && (
+                  <div
+                    style={{
+                      padding: '7px 10px',
+                      borderRadius: 8,
+                      marginBottom: 8,
+                      fontSize: 13,
+                      fontWeight: 600,
+                      background:
+                        matchRes.tone === 'hit'
+                          ? '#d1fae5'
+                          : matchRes.tone === 'warn'
+                          ? '#fef3c7'
+                          : '#ffe4e6',
+                      color:
+                        matchRes.tone === 'hit'
+                          ? '#065f46'
+                          : matchRes.tone === 'warn'
+                          ? '#92400e'
+                          : '#9f1239',
+                    }}
+                  >
+                    {matchRes.text}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
                   <strong style={{ fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     {picked === q.answer ? <CheckCircle2 size={15} color="#047857" /> : <XCircle size={15} color="#be123c" />}
                     纯盲选拆解
                   </strong>
-                  <span className="pill" style={{ color: moveInfo.color, background: moveInfo.bg, borderColor: moveInfo.border }}>
-                    {moveInfo.name}
-                  </span>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {q.positionRescue && (
+                      <span className="pill" style={{ color: BLIND_MOVES.position_rule.color, background: BLIND_MOVES.position_rule.bg, borderColor: BLIND_MOVES.position_rule.border }}>
+                        {BLIND_MOVES.position_rule.name}
+                      </span>
+                    )}
+                    <span className="pill" style={{ color: moveInfo.color, background: moveInfo.bg, borderColor: moveInfo.border }}>
+                      {moveInfo.name}
+                    </span>
+                  </div>
                 </div>
                 <div style={{ fontSize: 13.5, display: 'grid', gap: 5 }}>
                   {q.positionRescue && (
@@ -409,7 +477,8 @@ export default function PassageArena({ passages, progressMap, onCompletePassage,
                   <div><strong>② 为什么选 {q.answer}：</strong>{q.whyPick}</div>
                 </div>
               </div>
-            )}
+              );
+            })()}
           </div>
         );
       })}
